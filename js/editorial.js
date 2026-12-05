@@ -16,4 +16,24 @@
       p.addEventListener('mouseleave',function(){p.style.transform='';});
     });
   }
+
+  /* series filter: <button data-f="x"> shows only [data-c] items matching x (data-c can hold several, split by "|") */
+  document.querySelectorAll('[data-filter]').forEach(function(bar){
+    var scope=document.querySelector(bar.getAttribute('data-filter'))||document;
+    var btns=bar.querySelectorAll('button');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');});
+    btns.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        btns.forEach(function(x){var on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+        var f=btn.getAttribute('data-f');
+        scope.querySelectorAll('[data-c]').forEach(function(el){
+          var cs=(el.getAttribute('data-c')||'').split('|');
+          el.style.display=(f==='all'||cs.indexOf(f)>-1)?'':'none';
+        });
+        if(history.replaceState)history.replaceState(null,'',f==='all'?location.pathname:'#'+f);
+      });
+    });
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(h){var m=bar.querySelector('button[data-f="'+h.replace(/"/g,'')+'"]');if(m)m.click();}
+  });
 })();
