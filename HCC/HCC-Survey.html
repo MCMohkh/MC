@@ -282,14 +282,23 @@
             </span>
           </div>
 
-          <!-- Action Buttons: Direct WhatsApp to +919014414114 + Copy + Print -->
+          <!-- Action Buttons: Direct WhatsApp + Direct Email + Copy + Print -->
           <div class="flex flex-wrap items-center gap-3 no-print">
             <button
               type="button"
               onclick="sendViaWhatsApp()"
               class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 text-xs font-bold uppercase tracking-wider transition"
             >
-              <span>Send Answers to Sonu on WhatsApp</span>
+              <span>Send via WhatsApp</span>
+              <span>↗</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="sendViaEmailClient()"
+              class="inline-flex items-center gap-2 bg-amber hover:bg-amber/90 text-white px-5 py-3 text-xs font-bold uppercase tracking-wider transition"
+            >
+              <span>Send via Email</span>
               <span>↗</span>
             </button>
 
@@ -882,6 +891,7 @@
         _subject: `HCC × MC Brief — ${state.responder}`,
         _captcha: 'false',
         _template: 'table',
+        _url: window.location.href,
         Submitted_By: state.responder,
         Contact_Details: state.contact || 'Not provided',
         Priority_Outlets: state.answers.outlets.join(', '),
@@ -899,7 +909,12 @@
         localStorage.setItem('hcc_mc_discovery_brief', JSON.stringify(payload));
       } catch (e) {}
 
-      // Primary AJAX submission to sonumohkh@gmail.com
+      // Note: FormSubmit requires an HTTP/HTTPS web server (Netlify, GitHub Pages, localhost) — it blocks file:// URLs.
+      if (window.location.protocol === 'file:') {
+        if (statusTextEl) statusTextEl.textContent = `Local file mode — use Email or WhatsApp button below`;
+        return;
+      }
+
       try {
         const res = await fetch(SUBMISSION_AJAX_ENDPOINT, {
           method: 'POST',
@@ -911,14 +926,16 @@
         });
         const data = await res.json();
         if (res.ok && (data.success === 'true' || data.success === true)) {
-          if (statusTextEl) statusTextEl.textContent = `Sent to ${SONU_EMAIL}`;
+          if (statusTextEl) statusTextEl.textContent = `Delivered to ${SONU_EMAIL}`;
+          return;
+        } else if (data && data.message) {
+          if (statusTextEl) statusTextEl.textContent = `Check ${SONU_EMAIL} (Spam/Inbox) to activate form`;
           return;
         }
       } catch (err) {
-        // Fallback to standard hidden form POST if AJAX/CORS is blocked
+        // Fallback to hidden iframe form POST
       }
 
-      // Hidden iframe form POST fallback
       try {
         document.getElementById('fb-subject').value = payload._subject;
         document.getElementById('fb-responder').value = payload.Submitted_By;
@@ -933,10 +950,16 @@
         document.getElementById('fb-notes').value = payload.Additional_Notes;
         document.getElementById('fb-date').value = payload.Proposal_Target_Date;
         document.getElementById('fallback-post-form').submit();
-        if (statusTextEl) statusTextEl.textContent = `Sent to ${SONU_EMAIL}`;
+        if (statusTextEl) statusTextEl.textContent = `Sent to ${SONU_EMAIL} (check Spam if first time)`;
       } catch (e) {
-        if (statusTextEl) statusTextEl.textContent = `Ready to send via WhatsApp`;
+        if (statusTextEl) statusTextEl.textContent = `Use Email or WhatsApp button below`;
       }
+    }
+
+    function sendViaEmailClient() {
+      const subject = encodeURIComponent(`HCC × MC Discovery Brief — ${state.responder}`);
+      const body = encodeURIComponent(buildFormattedSummaryText().replace(/\*/g, ''));
+      window.location.href = `mailto:${SONU_EMAIL}?subject=${subject}&body=${body}`;
     }
 
     function completeQuestionnaire() {
