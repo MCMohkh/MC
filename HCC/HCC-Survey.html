@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCC × MC | Strategic Discovery Brief</title>
-  <!-- Google Fonts: Anton for bold condensed display headlines, Inter for clean UI/body text -->
+  <title>HCC × MC — Discovery Brief</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,716 +17,516 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            espresso: '#1C1613',
-            espressoLight: '#28201B',
-            chaiCream: '#FAF6F0',
-            chaiWarm: '#F2E9DC',
-            saffron: '#C87D32',
-            terracotta: '#B45309',
+            ink: '#0A0A0A',
+            paper: '#FFFFFF',
+            surface: '#F7F7F5',
+            line: '#E4E4E0',
+            amber: '#C86D2D',
           },
         },
       },
     };
   </script>
   <style>
-    /* Custom transitions and print formatting */
     body {
-      background-color: #FAF6F0;
-      color: #1C1613;
+      background-color: #F7F7F5;
+      color: #0A0A0A;
       -webkit-tap-highlight-color: transparent;
     }
-
     .font-display {
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
-
-    /* Smooth step reveal animation */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
     .animate-step {
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeIn 0.25s ease-out forwards;
     }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAF6F0;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D6CFC5;
-      border-radius: 9999px;
-    }
-
-    /* Print styles for clean PDF export of the MC One-Pager */
     @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #1C1613 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-container {
-        box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: 100% !important;
-      }
-      .print-break-inside {
-        break-inside: avoid;
-      }
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .print-flat { box-shadow: none !important; border: none !important; }
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-saffron selection:text-white">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-ink selection:text-white">
 
-  <!-- Top Navigation / Brand Bar -->
-  <header class="sticky top-0 z-30 bg-espresso text-chaiCream border-b border-white/10 no-print">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <!-- HCC Logo Lockup with Graceful Fallback -->
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-full overflow-hidden border border-saffron/50 bg-espressoLight flex items-center justify-center shrink-0">
-            <img
-              src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-              alt="Hyderabad Chai Company Logo"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <span class="hidden w-full h-full items-center justify-center font-display text-xs tracking-wider text-saffron bg-espressoLight">HCC</span>
-          </div>
-          <span class="font-display text-xl sm:text-2xl tracking-wider text-white">HCC</span>
-        </div>
-
-        <span class="text-saffron font-bold text-sm">×</span>
-
-        <!-- MC Block Logo -->
-        <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="flex items-center">
+        <a href="index.html" class="flex items-center gap-2.5">
           <img
             src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-            alt="MC Logo"
-            class="h-7 sm:h-8 w-auto object-contain rounded bg-white/95 px-2 py-1"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+            alt="MC"
+            class="h-7 w-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
           />
-          <span class="hidden font-display text-2xl tracking-wider text-saffron">MC</span>
+          <span class="hidden items-center justify-center bg-ink text-white font-display text-lg px-2 py-0.5">MC</span>
         </a>
-
-        <span class="hidden md:inline-block text-[11px] uppercase tracking-widest text-chaiCream/60 border-l border-white/15 pl-3 ml-1">
-          QSR &amp; Franchise Brief
-        </span>
-      </div>
-
-      <!-- Progress Indicator Pill (Visible during quiz steps) -->
-      <div id="header-progress-badge" class="hidden items-center gap-2.5 bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium">
-        <span id="step-counter-text" class="text-chaiCream/90">Step 1 of 7</span>
-        <div class="w-16 sm:w-24 h-1.5 bg-white/15 rounded-full overflow-hidden">
-          <div id="header-progress-bar" class="h-full bg-saffron transition-all duration-300 rounded-full" style="width: 14%;"></div>
+        <span class="text-ink/30 text-sm">/</span>
+        <div class="flex items-center gap-2">
+          <img
+            src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
+            alt="HCC"
+            class="w-7 h-7 rounded-full object-cover border border-line"
+            onerror="this.style.display='none';"
+          />
+          <span class="font-display text-lg tracking-wide text-ink">HCC DISCOVERY BRIEF</span>
         </div>
       </div>
 
-      <!-- Reset / Start Over button on One-Pager -->
-      <button id="header-reset-btn" onclick="resetQuestionnaire()" class="hidden text-xs font-medium text-chaiCream/70 hover:text-white underline underline-offset-4 transition">
+      <!-- Progress Indicator -->
+      <div id="header-progress-badge" class="hidden items-center gap-3">
+        <span id="step-counter-text" class="text-xs font-bold uppercase tracking-wider text-ink/60">01 / 07</span>
+        <div class="w-20 sm:w-28 h-1.5 bg-line overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-amber transition-all duration-300" style="width: 14%;"></div>
+        </div>
+      </div>
+
+      <!-- Edit Answers on Finish -->
+      <button id="header-reset-btn" onclick="resetQuestionnaire()" class="hidden text-xs font-semibold uppercase tracking-wider text-ink/60 hover:text-ink underline underline-offset-4">
         Edit Answers
       </button>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
 
-    <!-- ==================== VIEW 1: INTRO / WELCOME SCREEN ==================== -->
+    <!-- ==================== VIEW 1: INTRO SCREEN ==================== -->
     <section id="intro-view" class="animate-step">
-      <div class="bg-espresso text-chaiCream rounded-3xl p-6 sm:p-10 shadow-xl border border-white/10 relative overflow-hidden">
-        <!-- Decorative warm saffron glow -->
-        <div class="absolute -top-24 -right-24 w-64 h-64 bg-saffron/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-terracotta/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10">
-          <!-- Co-Branded Hero Lockup -->
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
-            <div class="flex items-center gap-3.5">
-              <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-saffron/60 bg-espressoLight flex items-center justify-center shadow-md shrink-0">
-                <img
-                  src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-                  alt="Hyderabad Chai Company"
-                  class="w-full h-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden w-full h-full items-center justify-center font-display text-lg tracking-wider text-saffron">HCC</span>
-              </div>
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-saffron block">Strategic Discovery Brief</span>
-                <span class="font-display text-xl sm:text-2xl text-white tracking-wide">HYDERABAD CHAI COMPANY</span>
-                <span class="block text-xs text-chaiCream/60">hcccafe.com • 5:00 AM – 12:00 AM Daily</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2.5 bg-white/5 border border-white/10 px-3.5 py-2 rounded-2xl">
-              <span class="text-[11px] uppercase tracking-wider text-chaiCream/60">Prepared by</span>
-              <img
-                src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-                alt="MC"
-                class="h-7 w-auto object-contain rounded bg-white px-2 py-1"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
-              />
-              <span class="hidden font-display text-lg text-saffron">MC</span>
-            </div>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl uppercase leading-[1.02] text-white mb-4">
-            SCALING HCC FROM LOCAL FAVORITE TO FRANCHISE POWERHOUSE.
-          </h1>
-
-          <p class="text-chaiCream/80 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl">
-            Hey <strong class="text-white">Majaz, Mujhtaba &amp; Mumtaz</strong> — from your 5:00 AM chai &amp; Malai Bun crowd at <strong class="text-white">Tolichowki, Mehdipatnam, Shivarampally/Attapur &amp; Chaderghat</strong> to evolving <strong class="text-saffron">hcccafe.com</strong> for franchising, take <span class="text-saffron font-semibold">~2 minutes</span> to align on your priorities.
-          </p>
-
-          <!-- Value Promise Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3">
-              <div class="w-8 h-8 rounded-xl bg-saffron/20 text-saffron flex items-center justify-center shrink-0 font-bold text-sm">01</div>
-              <div>
-                <h3 class="text-sm font-semibold text-white">Unlock MC’s QSR &amp; Franchise Track Record</h3>
-                <p class="text-xs text-chaiCream/70 mt-0.5">See how we helped scale <strong class="text-chaiCream">The ThickShake Factory</strong> (12 franchisees in 9 months) &amp; <strong class="text-chaiCream">FreakShakeBro</strong> right after submitting.</p>
-              </div>
-            </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3">
-              <div class="w-8 h-8 rounded-xl bg-saffron/20 text-saffron flex items-center justify-center shrink-0 font-bold text-sm">02</div>
-              <div>
-                <h3 class="text-sm font-semibold text-white">Custom Proposal in 5 Days</h3>
-                <p class="text-xs text-chaiCream/70 mt-0.5">Tailored to your existing store bottlenecks, <span class="underline decoration-saffron/60">hcccafe.com</span> upgrade &amp; franchisor roadmap.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Responder Identification -->
-          <div class="bg-espressoLight border border-white/10 rounded-2xl p-5 mb-6">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-chaiCream/70 mb-3">
-              Who is filling this brief today? <span class="text-saffron">*</span>
-            </label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4" id="responder-grid">
-              <button type="button" onclick="selectResponder('Majaz Hussain', this)" class="responder-btn text-left p-3 rounded-xl border border-white/15 bg-white/5 hover:border-saffron/60 transition flex flex-col justify-between">
-                <span class="text-sm font-semibold text-white">Majaz Hussain</span>
-                <span class="text-[11px] text-chaiCream/60 mt-0.5">Co-Founder</span>
-              </button>
-              <button type="button" onclick="selectResponder('Mujhtaba Hussain', this)" class="responder-btn text-left p-3 rounded-xl border border-white/15 bg-white/5 hover:border-saffron/60 transition flex flex-col justify-between">
-                <span class="text-sm font-semibold text-white">Mujhtaba Hussain</span>
-                <span class="text-[11px] text-chaiCream/60 mt-0.5">Leadership</span>
-              </button>
-              <button type="button" onclick="selectResponder('Mumtaz Hussain', this)" class="responder-btn text-left p-3 rounded-xl border border-white/15 bg-white/5 hover:border-saffron/60 transition flex flex-col justify-between">
-                <span class="text-sm font-semibold text-white">Mumtaz Hussain</span>
-                <span class="text-[11px] text-chaiCream/60 mt-0.5">Co-Founder</span>
-              </button>
-              <button type="button" onclick="selectResponder('Joint Founder Submission', this)" class="responder-btn text-left p-3 rounded-xl border border-white/15 bg-white/5 hover:border-saffron/60 transition flex flex-col justify-between">
-                <span class="text-sm font-semibold text-white">Joint Founders</span>
-                <span class="text-[11px] text-chaiCream/60 mt-0.5">Combined Input</span>
-              </button>
-            </div>
-
+      <div class="bg-paper border border-line p-6 sm:p-12">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-line">
+          <div class="flex items-center gap-3">
+            <img
+              src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
+              alt="HCC"
+              class="w-12 h-12 rounded-full object-cover border border-line"
+              onerror="this.style.display='none';"
+            />
             <div>
-              <label for="contact-input" class="block text-xs font-medium text-chaiCream/70 mb-1.5">
-                WhatsApp Number or Email <span class="text-chaiCream/40">(Optional — to receive a copy of the deck &amp; summary)</span>
-              </label>
-              <input
-                type="text"
-                id="contact-input"
-                placeholder="e.g., +91 98490 XXXXX or majaz@hcccafe.com"
-                class="w-full bg-espresso border border-white/15 focus:border-saffron focus:ring-1 focus:ring-saffron rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition"
-              />
+              <span class="text-[11px] font-bold uppercase tracking-widest text-amber block">HYDERABAD CHAI COMPANY</span>
+              <span class="text-xs text-ink/55">hcccafe.com • 4 Hyderabad Outlets</span>
             </div>
           </div>
 
-          <p id="intro-error" class="hidden text-xs text-amber-400 font-medium mb-3">
-            Please select who is filling out the brief to begin.
-          </p>
-
-          <button
-            type="button"
-            onclick="startQuiz()"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-saffron hover:bg-terracotta text-white font-semibold px-8 py-4 rounded-2xl text-base shadow-lg shadow-saffron/25 transition-all active:scale-[0.99]"
-          >
-            <span>Start 2-Minute Discovery Brief</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
+          <div class="flex items-center gap-2 text-xs text-ink/55">
+            <span>By</span>
+            <img
+              src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
+              alt="MC"
+              class="h-6 w-auto object-contain"
+              onerror="this.style.display='none';"
+            />
+          </div>
         </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl uppercase text-ink leading-[0.96] mb-4">
+          TELL US WHERE HCC IS HEADED NEXT.
+        </h1>
+
+        <p class="text-base sm:text-lg text-ink/75 leading-relaxed mb-8 max-w-2xl">
+          Hey <strong class="text-ink">Majaz, Mujhtaba &amp; Mumtaz</strong> — answer 7 quick questions on your existing branches and franchise plans. Immediately after submitting, you’ll unlock our <strong class="text-ink">F&amp;B / QSR Credentials One-Pager</strong>, and we’ll present your custom proposal in <strong class="text-amber">5 days</strong>.
+        </p>
+
+        <!-- Responder Selection -->
+        <div class="bg-surface border border-line p-6 mb-8">
+          <label class="block text-xs font-bold uppercase tracking-widest text-ink mb-3">
+            Who is filling this brief? <span class="text-amber">*</span>
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" id="responder-grid">
+            <button type="button" onclick="selectResponder('Majaz Hussain', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
+              <span class="block text-sm font-semibold text-ink">Majaz Hussain</span>
+              <span class="block text-[11px] text-ink/55 mt-0.5">Co-Founder</span>
+            </button>
+            <button type="button" onclick="selectResponder('Mujhtaba Hussain', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
+              <span class="block text-sm font-semibold text-ink">Mujhtaba Hussain</span>
+              <span class="block text-[11px] text-ink/55 mt-0.5">Leadership</span>
+            </button>
+            <button type="button" onclick="selectResponder('Mumtaz Hussain', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
+              <span class="block text-sm font-semibold text-ink">Mumtaz Hussain</span>
+              <span class="block text-[11px] text-ink/55 mt-0.5">Co-Founder</span>
+            </button>
+            <button type="button" onclick="selectResponder('Joint Founders', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
+              <span class="block text-sm font-semibold text-ink">Joint Founders</span>
+              <span class="block text-[11px] text-ink/55 mt-0.5">Combined Input</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="contact-input" class="block text-xs font-semibold text-ink/75 mb-1.5">
+              Your WhatsApp or Email <span class="text-ink/45 font-normal">(Optional — to send you a copy of the deck)</span>
+            </label>
+            <input
+              type="text"
+              id="contact-input"
+              placeholder="e.g., +91 98490 XXXXX or majaz@hcccafe.com"
+              class="w-full bg-paper border border-line focus:border-ink px-4 py-3 text-sm text-ink placeholder-ink/35 outline-none transition"
+            />
+          </div>
+        </div>
+
+        <p id="intro-error" class="hidden text-xs font-semibold text-red-600 mb-4">
+          Please select who is filling out the brief before starting.
+        </p>
+
+        <button
+          type="button"
+          onclick="startQuiz()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-ink hover:bg-amber text-white font-semibold text-xs sm:text-sm uppercase tracking-widest px-8 py-4 transition-colors"
+        >
+          <span>Start 2-Minute Brief</span>
+          <span>→</span>
+        </button>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: STEP-BY-STEP QUESTIONNAIRE ==================== -->
+    <!-- ==================== VIEW 2: QUESTIONNAIRE STEPS ==================== -->
     <section id="quiz-view" class="hidden">
-      <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-lg border border-espresso/10">
-        <!-- Mini Co-Branded Card Top Strip -->
-        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-espresso/10">
-          <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full overflow-hidden border border-saffron/40 bg-espresso flex items-center justify-center shrink-0">
-              <img
-                src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-                alt="HCC"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="hidden w-full h-full items-center justify-center font-display text-[10px] text-saffron">HCC</span>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-espresso/60">HCC Discovery</span>
-            <span class="text-espresso/30">•</span>
-            <span id="step-section-tag" class="text-xs font-bold uppercase tracking-widest text-terracotta">
-              Section A • Existing Footprint
-            </span>
-          </div>
-
-          <img
-            src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-            alt="MC"
-            class="h-6 w-auto object-contain opacity-85"
-            onerror="this.style.display='none';"
-          />
-        </div>
-
-        <!-- Question Type Pill -->
-        <div class="mb-3">
-          <span id="step-type-badge" class="inline-flex items-center gap-1.5 bg-chaiWarm text-espresso/85 px-3 py-1 rounded-full text-xs font-semibold">
-            Select all that apply
+      <div class="bg-paper border border-line p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-line">
+          <span id="step-section-tag" class="text-xs font-bold uppercase tracking-widest text-amber">
+            Section A • Existing Footprint
+          </span>
+          <span id="step-type-badge" class="text-xs font-semibold text-ink/55">
+            Multi-select
           </span>
         </div>
 
-        <!-- Question Title -->
-        <h2 id="question-title" class="font-display text-3xl sm:text-4xl uppercase text-espresso leading-tight mb-2">
-          Question Title Here
+        <h2 id="question-title" class="font-display text-3xl sm:text-4xl uppercase text-ink leading-tight mb-2">
+          Question Title
         </h2>
-        <p id="question-subtitle" class="text-sm text-espresso/65 mb-6">
-          Helpful context goes here.
+        <p id="question-subtitle" class="text-sm text-ink/65 mb-6">
+          Subtitle text
         </p>
 
-        <!-- Dynamic Options Container -->
-        <div id="options-container" class="space-y-3">
-          <!-- Options injected via JS -->
-        </div>
+        <div id="options-container" class="space-y-3"></div>
 
-        <!-- Optional Textarea for Step 7 -->
-        <div id="step7-notes-wrapper" class="hidden mt-5 pt-5 border-t border-espresso/10">
-          <label for="extra-notes-input" class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-2">
-            Upcoming Store Launch Dates, Franchise Targets, or Specific Expectations (Optional)
+        <!-- Step 7 Optional Notes -->
+        <div id="step7-notes-wrapper" class="hidden mt-6 pt-6 border-t border-line">
+          <label for="extra-notes-input" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Upcoming Store Launch Dates, Franchise Targets, or Notes (Optional)
           </label>
           <textarea
             id="extra-notes-input"
             rows="3"
-            placeholder="e.g., Looking to open 2 more outlets in Gachibowli/Banjara Hills next quarter, want hcccafe.com ready for franchise inquiries, or specific retainer expectations..."
-            class="w-full bg-chaiCream border border-espresso/15 focus:border-saffron focus:ring-1 focus:ring-saffron rounded-2xl p-4 text-sm text-espresso placeholder-espresso/40 outline-none transition"
+            placeholder="e.g., Opening 2 more branches next quarter, want hcccafe.com ready for franchise leads, or specific expectations..."
+            class="w-full bg-surface border border-line focus:border-ink p-4 text-sm text-ink placeholder-ink/35 outline-none transition"
           ></textarea>
         </div>
 
-        <!-- Validation Alert -->
-        <div id="step-error-msg" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
-          Please select at least one option before continuing.
+        <div id="step-error-msg" class="hidden mt-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+          Please select at least one option to continue.
         </div>
 
-        <!-- Navigation Controls -->
-        <div class="mt-8 pt-5 border-t border-espresso/10 flex items-center justify-between gap-4">
+        <div class="mt-8 pt-6 border-t border-line flex items-center justify-between gap-4">
           <button
             type="button"
             id="prev-btn"
             onclick="prevStep()"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-espresso/15 text-sm font-semibold text-espresso/75 hover:text-espresso hover:bg-chaiCream transition"
+            class="px-5 py-3 border border-line text-xs font-bold uppercase tracking-wider text-ink/70 hover:text-ink hover:border-ink transition"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
-            </svg>
-            <span>Back</span>
+            ← Back
           </button>
 
           <button
             type="button"
             id="next-btn"
             onclick="nextStep()"
-            class="inline-flex items-center gap-2 bg-espresso hover:bg-saffron text-white font-semibold px-7 py-3.5 rounded-xl text-sm shadow-md transition-all active:scale-[0.99]"
+            class="inline-flex items-center gap-2 bg-ink hover:bg-amber text-white text-xs font-bold uppercase tracking-widest px-7 py-3.5 transition-colors"
           >
             <span id="next-btn-text">Continue</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+            <span>→</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: POST-SUBMISSION ONE-PAGER & CONFIRMATION ==================== -->
+    <!-- ==================== VIEW 3: FINISH & MC ONE-PAGER ==================== -->
     <section id="result-view" class="hidden animate-step">
 
-      <!-- Confirmation Banner -->
-      <div class="bg-espresso text-chaiCream rounded-3xl p-6 sm:p-8 shadow-xl mb-6 border border-white/10 print-break-inside">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <!-- CONFIRMATION & INSTANT NOTIFICATION BAR -->
+      <div class="bg-ink text-white p-6 sm:p-10 mb-8 print-flat">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-white/15">
           <div>
-            <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              Brief Logged • Thank You, <span id="confirm-responder-name">Majaz</span>!
-            </div>
-            <h2 class="font-display text-3xl sm:text-4xl uppercase text-white tracking-wide">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">
+              ✓ BRIEF LOGGED — THANK YOU, <span id="confirm-responder-name">MAJAZ</span>
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase text-white leading-none">
               YOUR CUSTOM HCC PROPOSAL IS IN MOTION.
             </h2>
           </div>
 
-          <!-- Dynamic 5-Day Target Date Card -->
-          <div class="bg-saffron text-white rounded-2xl px-5 py-4 shrink-0 shadow-lg">
+          <div class="bg-amber text-white px-5 py-4 shrink-0">
             <span class="block text-[10px] font-bold uppercase tracking-widest text-white/85">
-              Proposal Presentation Target
+              PROPOSAL PRESENTATION DATE
             </span>
-            <span id="target-date-display" class="font-display text-2xl sm:text-3xl tracking-wide block mt-0.5">
+            <span id="target-date-display" class="font-display text-3xl tracking-wide block mt-0.5">
               DEC 12, 2026
             </span>
-            <span class="block text-[11px] text-white/90 mt-0.5">
-              (5 Days from Today)
-            </span>
+            <span class="block text-xs text-white/90">In 5 Days</span>
           </div>
         </div>
 
-        <!-- Summary Badge & Quick Share Actions -->
-        <div class="pt-5 flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-chaiCream/80">
+        <div class="pt-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-white/80">
             <div class="space-y-1">
-              <p><strong class="text-white">Priority Focus:</strong> <span id="summary-focus-pill" class="text-saffron font-medium">Loading...</span></p>
-              <p><strong class="text-white">Reviewers:</strong> <span id="summary-reviewers-pill">Majaz, Mujhtaba &amp; Mumtaz Hussain</span></p>
+              <p><strong class="text-white">Selected Scope:</strong> <span id="summary-focus-pill" class="text-amber font-semibold">Loading...</span></p>
+              <p><strong class="text-white">Walkthrough Team:</strong> <span id="summary-reviewers-pill">Majaz, Mujhtaba &amp; Mumtaz Hussain</span></p>
             </div>
-            <span id="delivery-status-badge" class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 text-chaiCream px-3 py-1.5 rounded-full text-[11px] font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Responses Recorded &amp; Sent to MC
+            <span id="email-status-pill" class="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="email-status-text">Dispatching to sonumohkh@gmail.com...</span>
             </span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <!-- Action Buttons: Direct WhatsApp to +919014414114 + Copy + Print -->
+          <div class="flex flex-wrap items-center gap-3 no-print">
             <button
               type="button"
               onclick="sendViaWhatsApp()"
-              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-md transition"
+              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 text-xs font-bold uppercase tracking-wider transition"
             >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-              </svg>
-              <span>Send Summary via WhatsApp</span>
+              <span>Send Answers to Sonu on WhatsApp</span>
+              <span>↗</span>
             </button>
 
             <button
               type="button"
               onclick="copyWhatsAppSummary()"
-              id="copy-wa-btn"
-              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold transition"
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
             >
-              <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-              </svg>
               <span id="copy-wa-text">Copy Summary</span>
             </button>
 
             <button
               type="button"
               onclick="window.print()"
-              class="inline-flex items-center gap-2 bg-chaiCream text-espresso hover:bg-white px-4 py-2.5 rounded-xl text-xs font-semibold transition"
+              class="inline-flex items-center gap-2 bg-white text-ink hover:bg-surface px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
-              <span>Save / Print One-Pager PDF</span>
+              <span>Save / Print PDF</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- ==================== THE MC AGENCY ONE-PAGER (FMCG & QSR FRANCHISE FOCUS) ==================== -->
-      <article class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-espresso/10 print-container">
+      <!-- ==================== MC AGENCY CREDENTIALS ONE-PAGER ==================== -->
+      <article class="bg-paper border border-line p-6 sm:p-12 print-flat">
 
-        <!-- One-Pager Co-Branded Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b-2 border-espresso">
-          <div class="flex items-start gap-4">
+        <!-- One-Pager Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-line">
+          <div class="flex items-center gap-4">
             <img
               src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-              alt="MC Block Logo"
-              class="h-12 sm:h-14 w-auto object-contain rounded-xl border border-espresso/15 bg-white p-2 shadow-sm shrink-0"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              alt="MC"
+              class="h-12 w-auto object-contain"
+              onerror="this.style.display='none';"
             />
-            <div class="hidden w-14 h-14 rounded-xl bg-espresso text-saffron font-display text-2xl items-center justify-center shrink-0">MC</div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-0.5">
-                FMCG &amp; QSR Franchise Growth Partner
+              <span class="text-xs font-bold uppercase tracking-widest text-amber block mb-1">
+                AGENCY CREDENTIALS &amp; F&amp;B TRACK RECORD
               </span>
-              <h1 class="font-display text-3xl sm:text-4xl uppercase text-espresso leading-none">
-                MC <span class="text-saffron">×</span> HYDERABAD CHAI COMPANY
+              <h1 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-none">
+                MC × HYDERABAD CHAI COMPANY
               </h1>
-              <p class="text-xs sm:text-sm font-medium text-espresso/70 mt-1.5">
-                Creative, Digital Flagships &amp; QSR Franchise Scaling • Hyderabad
-              </p>
             </div>
           </div>
 
-          <!-- HCC Partner Badge + Website Link -->
-          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 bg-chaiCream px-4 py-3 rounded-2xl border border-espresso/10">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full overflow-hidden border border-saffron/50 bg-espresso flex items-center justify-center shrink-0">
-                <img
-                  src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-                  alt="HCC"
-                  class="w-full h-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden w-full h-full items-center justify-center font-display text-[10px] text-saffron">HCC</span>
-              </div>
-              <span class="text-xs font-bold text-espresso">Prepared for HCC</span>
-            </div>
-            <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-terracotta hover:text-espresso underline underline-offset-4 transition">
-              www.mcjoint.in ↗
-            </a>
-          </div>
+          <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-widest text-ink hover:text-amber underline underline-offset-4">
+            www.mcjoint.in ↗
+          </a>
         </div>
 
-        <!-- Agency Manifesto Tailored to FMCG/QSR -->
-        <div class="py-6 border-b border-espresso/10">
-          <p class="text-sm sm:text-base text-espresso/85 leading-relaxed">
-            <strong>MC</strong> specializes in taking high-frequency <strong>FMCG and QSR beverage brands</strong> from beloved local outlets to structured, multi-city franchise networks. We build the exact engines HCC needs right now: a high-converting digital flagship (<span class="font-semibold text-espresso">hcccafe.com</span>), standardized packaging &amp; store experience, and repeatable franchise sales &amp; launch playbooks.
+        <!-- Intro Copy -->
+        <div class="py-8 border-b border-line">
+          <p class="text-base sm:text-lg text-ink/80 leading-relaxed">
+            <strong class="text-ink">MC</strong> is a Hyderabad-based creative, digital, and on-ground operations studio. We help high-velocity F&amp;B and retail brands turn strong local footfall into standardized, franchise-ready networks—combining brand architecture, high-converting web flagships, and turnkey store launches.
           </p>
         </div>
 
-        <!-- PRIMARY SECTION: FMCG & QSR BEVERAGE FRANCHISE CASE STUDIES -->
-        <div class="py-6 border-b border-espresso/10 print-break-inside">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="font-display text-2xl sm:text-3xl uppercase text-espresso tracking-wide">
-              01. Proven FMCG &amp; Beverage QSR Franchise Track Record
-            </h3>
-            <span class="bg-saffron/15 text-terracotta border border-saffron/30 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
-              Direct Category Experience
-            </span>
-          </div>
+        <!-- 01. F&B / QSR FRANCHISE CASE STUDIES -->
+        <div class="py-8 border-b border-line">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
+            01 / F&amp;B &amp; QSR FRANCHISE CASE STUDIES
+          </span>
+          <h3 class="font-display text-3xl uppercase text-ink mb-6">
+            PROVEN IN BEVERAGE &amp; QSR SCALING.
+          </h3>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            <!-- Case Study 1: The ThickShake Factory -->
-            <div class="bg-espresso text-chaiCream rounded-2xl p-6 border border-white/10 shadow-md flex flex-col justify-between">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- The ThickShake Factory -->
+            <div class="bg-ink text-white p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-[11px] font-bold uppercase tracking-widest text-saffron">
-                    Flagship QSR &amp; Franchise Growth
-                  </span>
-                  <span class="bg-saffron text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                    12 Franchisees in 9 Mos
-                  </span>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="text-xs font-bold uppercase tracking-widest text-amber">QSR FRANCHISE GROWTH</span>
+                  <span class="bg-amber text-white text-[11px] font-bold px-2.5 py-0.5 uppercase">12 Units in 9 Mos</span>
                 </div>
-                <h4 class="font-display text-2xl sm:text-3xl uppercase text-white tracking-wide mb-2">
-                  The ThickShake Factory
+                <h4 class="font-display text-3xl uppercase text-white mb-3">
+                  THE THICKSHAKE FACTORY
                 </h4>
-                <p class="text-xs sm:text-sm text-chaiCream/80 leading-relaxed mb-4">
-                  Partnered on QSR beverage brand positioning, franchise business development collateral, and store launch momentum—achieving <strong class="text-white">record sales of 12 franchisees in just 9 months</strong> while establishing nationwide QSR recall.
+                <p class="text-sm text-white/80 leading-relaxed mb-6">
+                  Partnered on brand positioning, franchise pitch collateral, and launch momentum—driving <strong class="text-white">record sales of 12 franchisees in just 9 months</strong> while building sharp QSR recall.
                 </p>
               </div>
-
-              <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-3">
-                <div class="bg-white/5 rounded-xl p-3">
-                  <span class="font-display text-2xl text-saffron block leading-none">12 UNITS</span>
-                  <span class="text-[11px] text-chaiCream/70 block mt-1">Franchisees Sold in 9 Months</span>
+              <div class="pt-4 border-t border-white/15 grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span class="font-display text-2xl text-amber block">12 FRANCHISEES</span>
+                  <span class="text-white/65">Closed in 9 months</span>
                 </div>
-                <div class="bg-white/5 rounded-xl p-3">
-                  <span class="font-display text-2xl text-saffron block leading-none">QSR SCALE</span>
-                  <span class="text-[11px] text-chaiCream/70 block mt-1">Franchise Deck &amp; Launch Ops</span>
+                <div>
+                  <span class="font-display text-2xl text-amber block">QSR PLAYBOOK</span>
+                  <span class="text-white/65">Pitch deck &amp; launch kit</span>
                 </div>
               </div>
             </div>
 
-            <!-- Case Study 2: FreakShakeBro -->
-            <div class="bg-chaiCream text-espresso rounded-2xl p-6 border-2 border-espresso/15 shadow-sm flex flex-col justify-between">
+            <!-- FreakShakeBro -->
+            <div class="bg-surface border border-line p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">
-                    FMCG Brand Identity &amp; Scaling
-                  </span>
-                  <span class="bg-espresso text-saffron text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                    Multi-Outlet QSR
-                  </span>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="text-xs font-bold uppercase tracking-widest text-amber">IDENTITY &amp; PACKAGING</span>
+                  <span class="bg-ink text-white text-[11px] font-bold px-2.5 py-0.5 uppercase">Multi-Outlet QSR</span>
                 </div>
-                <h4 class="font-display text-2xl sm:text-3xl uppercase text-espresso tracking-wide mb-2">
-                  FreakShakeBro
+                <h4 class="font-display text-3xl uppercase text-ink mb-3">
+                  FREAKSHAKEBRO
                 </h4>
-                <p class="text-xs sm:text-sm text-espresso/80 leading-relaxed mb-4">
-                  Built the complete beverage &amp; dessert QSR brand identity from the ground up—crafting the <strong class="text-espresso">logo system, takeaway packaging, store collateral, and high-impact visual storytelling</strong> that fueled multi-outlet expansion.
+                <p class="text-sm text-ink/75 leading-relaxed mb-6">
+                  Built the complete beverage &amp; dessert QSR visual identity from scratch—designing the <strong class="text-ink">logo system, takeaway cups &amp; packaging, store graphics, and high-frequency social content</strong> for multi-outlet expansion.
                 </p>
               </div>
-
-              <div class="pt-4 border-t border-espresso/10 grid grid-cols-2 gap-3">
-                <div class="bg-white rounded-xl p-3 border border-espresso/10">
-                  <span class="font-display text-xl text-terracotta block leading-none">PACKAGING</span>
-                  <span class="text-[11px] text-espresso/70 block mt-1">Cups, Boxes &amp; Store Visuals</span>
+              <div class="pt-4 border-t border-line grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span class="font-display text-2xl text-ink block">PACKAGING</span>
+                  <span class="text-ink/60">Cups, boxes &amp; store visuals</span>
                 </div>
-                <div class="bg-white rounded-xl p-3 border border-espresso/10">
-                  <span class="font-display text-xl text-terracotta block leading-none">RECALL</span>
-                  <span class="text-[11px] text-espresso/70 block mt-1">High-Frequency Social Content</span>
+                <div>
+                  <span class="font-display text-2xl text-ink block">BRAND SYSTEM</span>
+                  <span class="text-ink/60">Built for fast replication</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Compact Secondary Proof Strip -->
-          <div class="bg-chaiWarm/70 rounded-2xl p-4 border border-espresso/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-terracotta block">
-                Additional Hyderabad Hyperlocal &amp; Scale Execution
-              </span>
-              <p class="text-xs text-espresso/80 mt-0.5">
-                <strong>Design District Hyderabad</strong> (30+ West Hyderabad gated communities activated &amp; 1,500+ VIP registrations at HICC) • <strong>IIFA Utsavam</strong> • <strong>Tapeloop Records</strong>
-              </p>
-            </div>
+          <div class="bg-surface border border-line p-4 text-xs text-ink/75">
+            <strong class="text-ink uppercase tracking-wider">Additional Hyderabad Scale Execution:</strong>
+            Design District Hyderabad (hyperlocal outreach across 30+ West Hyderabad gated communities &amp; 1,500+ VIP registrations at HICC) • IIFA Utsavam • Tapeloop Records
           </div>
         </div>
 
-        <!-- SECTION 2: WHAT WE WILL BUILD FOR HCC -->
-        <div class="py-6 border-b border-espresso/10 print-break-inside">
-          <h3 class="font-display text-2xl uppercase text-espresso tracking-wide mb-4">
-            02. Core Capabilities Mapped to HCC
+        <!-- 02. WHAT WE WILL DELIVER FOR HCC -->
+        <div class="py-8 border-b border-line">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
+            02 / EXECUTION SCOPE
+          </span>
+          <h3 class="font-display text-3xl uppercase text-ink mb-6">
+            WHAT WE WILL BUILD FOR HCC.
           </h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-chaiCream rounded-2xl p-5 border border-espresso/10">
-              <div class="w-8 h-8 rounded-lg bg-espresso text-saffron font-display text-lg flex items-center justify-center mb-3">
-                01
-              </div>
-              <h4 class="font-bold text-sm text-espresso mb-1.5">
-                hcccafe.com &amp; Franchise Funnel
-              </h4>
-              <p class="text-xs text-espresso/70 leading-relaxed">
-                Transform <strong class="text-espresso">hcccafe.com</strong> into a conversion flagship featuring a live Store Locator (Tolichowki, Mehdipatnam, Attapur, Chaderghat), menu showcase, local Google SEO, and a qualified Franchise Inquiry funnel.
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border border-line p-5">
+              <span class="text-xs font-bold text-amber block mb-2">01</span>
+              <h4 class="font-display text-xl uppercase text-ink mb-2">HCCCAFE.COM &amp; FRANCHISE FUNNEL</h4>
+              <p class="text-xs text-ink/70 leading-relaxed">
+                Upgrade <strong class="text-ink">hcccafe.com</strong> into a conversion flagship with a live Store Locator (Tolichowki, Mehdipatnam, Attapur, Chaderghat), local Google SEO, and a Franchise Inquiry funnel.
               </p>
             </div>
 
-            <div class="bg-chaiCream rounded-2xl p-5 border border-espresso/10">
-              <div class="w-8 h-8 rounded-lg bg-espresso text-saffron font-display text-lg flex items-center justify-center mb-3">
-                02
-              </div>
-              <h4 class="font-bold text-sm text-espresso mb-1.5">
-                Packaging &amp; Store Standardization
-              </h4>
-              <p class="text-xs text-espresso/70 leading-relaxed">
-                Cohesive takeaway chai cups, Malai Bun &amp; Poha snack boxes, menu boards, and storefront guidelines engineered so every company-owned or franchise outlet looks unmistakably HCC.
+            <div class="border border-line p-5">
+              <span class="text-xs font-bold text-amber block mb-2">02</span>
+              <h4 class="font-display text-xl uppercase text-ink mb-2">PACKAGING &amp; STORE STANDARDIZATION</h4>
+              <p class="text-xs text-ink/70 leading-relaxed">
+                Cohesive takeaway cups, Malai Bun &amp; Poha boxes, menu boards, and storefront guidelines so every franchise outlet matches your flagship standard.
               </p>
             </div>
 
-            <div class="bg-chaiCream rounded-2xl p-5 border border-espresso/10">
-              <div class="w-8 h-8 rounded-lg bg-espresso text-saffron font-display text-lg flex items-center justify-center mb-3">
-                03
-              </div>
-              <h4 class="font-bold text-sm text-espresso mb-1.5">
-                “Franchise-in-a-Box” Launch Playbook
-              </h4>
-              <p class="text-xs text-espresso/70 leading-relaxed">
-                Sensory morning-to-midnight Reels, Swiggy/Zomato conversion visuals, and a repeatable opening-day PR, influencer &amp; hyperlocal ad kit for every new branch launch.
+            <div class="border border-line p-5">
+              <span class="text-xs font-bold text-amber block mb-2">03</span>
+              <h4 class="font-display text-xl uppercase text-ink mb-2">“FRANCHISE-IN-A-BOX” LAUNCH KIT</h4>
+              <p class="text-xs text-ink/70 leading-relaxed">
+                Sensory morning-to-midnight Reels, Swiggy/Zomato visuals, and a repeatable opening-day PR, influencer &amp; hyperlocal ad playbook for every new store.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- SECTION 3: 5-DAY PROPOSAL ROADMAP -->
-        <div class="py-6 border-b border-espresso/10 print-break-inside">
-          <h3 class="font-display text-2xl uppercase text-espresso tracking-wide mb-4">
-            03. What Happens in the Next 5 Days
+        <!-- 03. NEXT 5 DAYS ROADMAP -->
+        <div class="py-8 border-b border-line">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
+            03 / 5-DAY TIMELINE
+          </span>
+          <h3 class="font-display text-3xl uppercase text-ink mb-6">
+            HOW WE PREPARE YOUR PROPOSAL.
           </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-2xl border border-espresso/10 bg-white">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-saffron bg-espresso px-2.5 py-0.5 rounded-full mb-2">
-                Days 1 – 2
-              </span>
-              <h4 class="font-bold text-sm text-espresso mb-1">Audit &amp; QSR Benchmarking</h4>
-              <p class="text-xs text-espresso/70 leading-relaxed">
-                Full audit of <strong class="text-espresso">hcccafe.com</strong>, Google Business profiles across all 4 branches, packaging touchpoints, and competing QSR chai franchise models.
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="border border-line p-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber block mb-1">DAYS 1 – 2</span>
+              <h4 class="font-bold text-sm text-ink mb-1">Audit &amp; QSR Benchmarking</h4>
+              <p class="text-xs text-ink/70 leading-relaxed">
+                Reviewing <strong class="text-ink">hcccafe.com</strong>, Google Business listings across all 4 branches, packaging touchpoints, and competing QSR chai franchises.
               </p>
             </div>
 
-            <div class="p-4 rounded-2xl border border-espresso/10 bg-white">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-saffron bg-espresso px-2.5 py-0.5 rounded-full mb-2">
-                Days 3 – 4
-              </span>
-              <h4 class="font-bold text-sm text-espresso mb-1">Roadmap &amp; Creative Architecture</h4>
-              <p class="text-xs text-espresso/70 leading-relaxed">
-                Structuring the <strong class="text-espresso">hcccafe.com</strong> blueprint, packaging refresh direction, franchise rollout playbook, and modular scope options.
+            <div class="border border-line p-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber block mb-1">DAYS 3 – 4</span>
+              <h4 class="font-bold text-sm text-ink mb-1">Roadmap &amp; Modular Scope</h4>
+              <p class="text-xs text-ink/70 leading-relaxed">
+                Structuring the <strong class="text-ink">hcccafe.com</strong> architecture, packaging refresh direction, franchise rollout kit, and commercial options.
               </p>
             </div>
 
-            <div class="p-4 rounded-2xl border-2 border-saffron bg-saffron/10">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-white bg-saffron px-2.5 py-0.5 rounded-full mb-2">
-                Day 5 • <span id="roadmap-day5-date">Dec 12</span>
+            <div class="border-2 border-ink bg-surface p-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber block mb-1">
+                DAY 5 • <span id="roadmap-day5-date">DEC 12</span>
               </span>
-              <h4 class="font-bold text-sm text-espresso mb-1">Live Proposal Walkthrough</h4>
-              <p class="text-xs text-espresso/80 leading-relaxed">
-                30-minute walkthrough with <strong class="text-espresso">Majaz, Mujhtaba &amp; Mumtaz</strong> covering deliverables, timelines, and commercials.
+              <h4 class="font-bold text-sm text-ink mb-1">Live Proposal Walkthrough</h4>
+              <p class="text-xs text-ink/75 leading-relaxed">
+                30-minute walkthrough with <strong class="text-ink">Majaz, Mujhtaba &amp; Mumtaz</strong> covering deliverables, timelines, and pricing.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- SECTION 4: SUBMITTED BRIEF SNAPSHOT (TOGGLEABLE DRAWER) -->
-        <div class="py-6 border-b border-espresso/10 print-break-inside">
-          <div class="flex items-center justify-between gap-3">
+        <!-- 04. RECORDED BRIEF ANSWERS -->
+        <div class="py-8 border-b border-line">
+          <div class="flex items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="font-display text-xl uppercase text-espresso tracking-wide">
-                04. Recorded Discovery Brief Answers
-              </h3>
-              <p class="text-xs text-espresso/55">Logged for your 5-day proposal deck</p>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-1">04 / YOUR SUBMISSION</span>
+              <h3 class="font-display text-2xl uppercase text-ink">RECORDED BRIEF ANSWERS</h3>
             </div>
             <button
               type="button"
               onclick="toggleBriefDrawer()"
-              id="toggle-drawer-btn"
-              class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-espresso/15 bg-chaiCream hover:bg-chaiWarm text-xs font-semibold text-espresso transition"
+              class="no-print text-xs font-bold uppercase tracking-wider text-ink/60 hover:text-ink underline underline-offset-4"
             >
-              <span id="toggle-drawer-label">Hide Recorded Answers</span>
-              <svg id="toggle-drawer-chevron" class="w-4 h-4 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
+              <span id="toggle-drawer-label">Hide Answers</span>
             </button>
           </div>
-          <div id="submitted-answers-list" class="mt-4 space-y-2.5 text-xs">
-            <!-- Populated dynamically upon completion -->
-          </div>
+          <div id="submitted-answers-list" class="space-y-2 text-xs"></div>
         </div>
 
-        <!-- Footer Credit -->
-        <footer class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso/60">
-          <div class="flex items-center gap-2.5">
-            <div class="w-6 h-6 rounded-full overflow-hidden border border-saffron/40 bg-espresso flex items-center justify-center shrink-0">
-              <img
-                src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-                alt="HCC"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="hidden w-full h-full items-center justify-center font-display text-[9px] text-saffron">HCC</span>
-            </div>
-            <span>
-              Prepared for <strong>Hyderabad Chai Company (hcccafe.com)</strong> • Proposal due <strong id="footer-target-date" class="text-espresso">December 12, 2026</strong>.
-            </span>
+        <!-- FOOTER -->
+        <footer class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink/60">
+          <div>
+            Prepared for <strong class="text-ink">Hyderabad Chai Company (hcccafe.com)</strong> • Proposal due <strong id="footer-target-date" class="text-ink">December 12, 2026</strong>.
           </div>
 
-          <!-- Clean MC Credit (No "MC JOINT" text) -->
           <a
             href="https://www.mcjoint.in"
             target="_blank"
             rel="noopener noreferrer"
-            class="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-espresso/15 bg-chaiCream hover:border-saffron transition-all duration-300"
+            class="group inline-flex items-center gap-2 px-3 py-1.5 border border-line bg-surface hover:border-ink transition-colors"
           >
             <img
               src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
               alt="MC"
-              class="h-4 w-auto object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+              class="h-4 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
               onerror="this.style.display='none';"
             />
-            <span class="font-semibold tracking-wider uppercase text-[11px] text-espresso/65 group-hover:text-espresso transition-colors duration-300">
-              Crafted by <span class="font-display text-sm tracking-widest text-espresso/85 group-hover:text-terracotta transition-colors duration-300">MC</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/60 group-hover:text-ink transition-colors">
+              website built by MC
             </span>
           </a>
         </footer>
@@ -737,18 +535,35 @@
 
   </main>
 
-  <!-- Toast Notification for Copy Confirmation -->
-  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/15 text-xs font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-message">Copied to clipboard!</span>
+  <!-- Hidden iframe fallback for FormSubmit so POST works even if fetch/CORS is blocked -->
+  <iframe name="hidden_submit_frame" id="hidden_submit_frame" style="display:none;"></iframe>
+  <form id="fallback-post-form" action="https://formsubmit.co/sonumohkh@gmail.com" method="POST" target="hidden_submit_frame" style="display:none;">
+    <input type="hidden" name="_subject" id="fb-subject" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="Submitted_By" id="fb-responder" />
+    <input type="hidden" name="Contact_Details" id="fb-contact" />
+    <input type="hidden" name="Priority_Outlets" id="fb-outlets" />
+    <input type="hidden" name="Top_Bottleneck" id="fb-bottleneck" />
+    <input type="hidden" name="Brand_and_Packaging" id="fb-brand" />
+    <input type="hidden" name="Expansion_Target" id="fb-expansion" />
+    <input type="hidden" name="Franchise_Needs" id="fb-franchise" />
+    <input type="hidden" name="MC_Role" id="fb-role" />
+    <input type="hidden" name="Walkthrough_Reviewers" id="fb-reviewers" />
+    <input type="hidden" name="Additional_Notes" id="fb-notes" />
+    <input type="hidden" name="Proposal_Target_Date" id="fb-date" />
+  </form>
+
+  <!-- Toast -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-5 py-3 text-xs font-semibold uppercase tracking-wider opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <span id="toast-message">Copied!</span>
   </div>
 
   <script>
-    // ==================== RESPONSE CAPTURE & ROUTING CONFIG ====================
-    // 1. Replace with your Google Apps Script Web App URL or FormSubmit email endpoint to receive automatic submissions:
-    const SUBMISSION_ENDPOINT = 'https://formsubmit.co/ajax/sonu@mcjoint.in';
-    // 2. Optional: Add your WhatsApp number with country code (e.g., '919849012345') or leave blank to let the founder pick you from contacts:
-    const SONU_WHATSAPP_NUMBER = '';
+    // ==================== DIRECT ROUTING CONFIG ====================
+    const SONU_EMAIL = 'sonumohkh@gmail.com';
+    const SUBMISSION_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${SONU_EMAIL}`;
+    const SONU_WHATSAPP_NUMBER = '919014414114';
 
     // ==================== QUESTIONNAIRE DATA ====================
     const quizSteps = [
@@ -756,7 +571,7 @@
         id: 'outlets',
         section: 'Section A • Existing Footprint',
         type: 'multi',
-        title: 'Which existing HCC outlets need immediate marketing or operational-branding attention?',
+        title: 'Which existing HCC outlets need immediate marketing or branding attention?',
         subtitle: 'Select all branches where you want stronger footfall, signage, or local visibility.',
         options: [
           { label: 'Tolichowki', desc: 'Original neighborhood favorite & high-volume 5:00 AM – 12:00 AM tea stop' },
@@ -784,7 +599,7 @@
         section: 'Section A • Brand & Packaging',
         type: 'single',
         title: 'How would you describe HCC’s current brand & packaging consistency?',
-        subtitle: 'Be candid—this tells us whether to keep things light or build a full QSR design system.',
+        subtitle: 'This tells us whether to keep things light or build a full QSR design system.',
         options: [
           { label: 'Keep current vibe & upgrade content', desc: 'We love our logo & identity—just need better Reels, photography & visibility' },
           { label: 'Unify menus, cups & takeaway packaging', desc: 'Cleaner, standardized templates across cups, snack boxes, menus & signage' },
@@ -811,7 +626,7 @@
         title: 'What is missing right now to attract & onboard franchisees?',
         subtitle: 'Select all building blocks you want MC to build for HCC.',
         options: [
-          { label: 'Evolve hcccafe.com into a Flagship + Franchise Funnel', desc: 'Upgrade hcccafe.com from a basic brochure into a live Store Locator, Menu showcase & Franchise Inquiry engine' },
+          { label: 'Upgrade hcccafe.com into a Flagship + Franchise Funnel', desc: 'Turn hcccafe.com into a live Store Locator, Menu showcase & Franchise Inquiry engine' },
           { label: '“Franchise-in-a-Box” Launch Playbook', desc: 'Store signage guidelines, opening-day PR/influencer kit & hyperlocal launch ads' },
           { label: 'Franchise Pitch Deck & Unit-Economics Story', desc: 'Presenting HCC’s daily cup volume, menu margins & growth vision to investors' },
           { label: 'Not focusing on franchising just yet', desc: 'Keep our focus 100% on existing outlets for now' },
@@ -822,7 +637,7 @@
         section: 'Section C • Partnership Scope',
         type: 'single',
         title: 'What role do you want MC to play for HCC?',
-        subtitle: 'Choose the engagement structure that best fits how your leadership team works.',
+        subtitle: 'Choose the engagement structure that best fits how your team works.',
         options: [
           { label: 'Digital & Brand Foundation', desc: 'Upgrade hcccafe.com + Google Business SEO across branches + Packaging/Menu templates' },
           { label: 'Ongoing Growth Retainer', desc: 'Monthly Reels, food photography, social media management & hyperlocal footfall ads' },
@@ -843,7 +658,7 @@
       },
     ];
 
-    // ==================== APPLICATION STATE ====================
+    // ==================== STATE ====================
     let currentStepIndex = 0;
     const state = {
       responder: '',
@@ -860,48 +675,42 @@
       extraNotes: '',
     };
 
-    // ==================== DYNAMIC 5-DAY DATE HELPER ====================
+    // ==================== DATE HELPERS ====================
     function getTargetProposalDate() {
       const target = new Date();
       target.setDate(target.getDate() + 5);
-      return target.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      });
+      return target.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
-
     function getTargetProposalDateShortMonthDay() {
       const target = new Date();
       target.setDate(target.getDate() + 5);
-      return target.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-      });
+      return target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
-
     function getTargetProposalDateLong() {
       const target = new Date();
       target.setDate(target.getDate() + 5);
-      return target.toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      });
+      return target.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     }
 
     // ==================== INTRO HANDLERS ====================
     function selectResponder(name, btnEl) {
       state.responder = name;
       document.getElementById('intro-error').classList.add('hidden');
-
       document.querySelectorAll('.responder-btn').forEach((btn) => {
-        btn.classList.remove('border-saffron', 'bg-saffron/20', 'ring-1', 'ring-saffron');
-        btn.classList.add('border-white/15', 'bg-white/5');
+        btn.classList.remove('border-ink', 'bg-ink', 'text-white');
+        btn.classList.add('border-line', 'bg-paper');
+        btn.querySelectorAll('span')[0].classList.remove('text-white');
+        btn.querySelectorAll('span')[0].classList.add('text-ink');
+        btn.querySelectorAll('span')[1].classList.remove('text-white/70');
+        btn.querySelectorAll('span')[1].classList.add('text-ink/55');
       });
 
-      btnEl.classList.remove('border-white/15', 'bg-white/5');
-      btnEl.classList.add('border-saffron', 'bg-saffron/20', 'ring-1', 'ring-saffron');
+      btnEl.classList.remove('border-line', 'bg-paper');
+      btnEl.classList.add('border-ink', 'bg-ink');
+      btnEl.querySelectorAll('span')[0].classList.remove('text-ink');
+      btnEl.querySelectorAll('span')[0].classList.add('text-white');
+      btnEl.querySelectorAll('span')[1].classList.remove('text-ink/55');
+      btnEl.querySelectorAll('span')[1].classList.add('text-white/70');
     }
 
     function startQuiz() {
@@ -923,12 +732,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== QUIZ RENDERING & NAVIGATION ====================
+    // ==================== STEP NAVIGATION ====================
     function renderStep() {
       const step = quizSteps[currentStepIndex];
       const total = quizSteps.length;
 
-      document.getElementById('step-counter-text').textContent = `Step ${currentStepIndex + 1} of ${total}`;
+      document.getElementById('step-counter-text').textContent = `0${currentStepIndex + 1} / 0${total}`;
       const pct = Math.round(((currentStepIndex + 1) / total) * 100);
       document.getElementById('header-progress-bar').style.width = `${pct}%`;
 
@@ -937,7 +746,6 @@
         step.type === 'multi' ? 'Multi-select • Pick all that apply' : 'Single-select • Pick one';
       document.getElementById('question-title').textContent = step.title;
       document.getElementById('question-subtitle').textContent = step.subtitle;
-
       document.getElementById('step-error-msg').classList.add('hidden');
 
       const notesWrapper = document.getElementById('step7-notes-wrapper');
@@ -958,34 +766,30 @@
         card.type = 'button';
         card.onclick = () => toggleOption(step.id, step.type, opt.label);
 
-        card.className = `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${
+        card.className = `w-full text-left p-4 sm:p-5 border transition-all flex items-start gap-4 ${
           isSelected
-            ? 'border-saffron bg-saffron/10 shadow-sm'
-            : 'border-espresso/10 bg-chaiCream/40 hover:border-espresso/30 hover:bg-chaiCream'
+            ? 'border-ink bg-surface'
+            : 'border-line bg-paper hover:border-ink/40'
         }`;
 
         const indicator =
           step.type === 'multi'
-            ? `<div class="w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${
-                isSelected ? 'bg-saffron border-saffron text-white' : 'border-espresso/30 bg-white'
+            ? `<div class="w-5 h-5 mt-0.5 border flex items-center justify-center shrink-0 ${
+                isSelected ? 'bg-ink border-ink text-white' : 'border-ink/30 bg-paper'
               }">
-                ${
-                  isSelected
-                    ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
-                    : ''
-                }
+                ${isSelected ? '<span class="text-xs font-bold">✓</span>' : ''}
               </div>`
-            : `<div class="w-5 h-5 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 transition ${
-                isSelected ? 'border-saffron bg-white' : 'border-espresso/30 bg-white'
+            : `<div class="w-5 h-5 mt-0.5 rounded-full border flex items-center justify-center shrink-0 ${
+                isSelected ? 'border-ink bg-paper' : 'border-ink/30 bg-paper'
               }">
-                ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-saffron"></div>' : ''}
+                ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-ink"></div>' : ''}
               </div>`;
 
         card.innerHTML = `
           ${indicator}
           <div class="flex-1">
-            <div class="font-semibold text-sm sm:text-base text-espresso leading-snug">${opt.label}</div>
-            ${opt.desc ? `<div class="text-xs text-espresso/65 mt-1 leading-relaxed">${opt.desc}</div>` : ''}
+            <div class="font-semibold text-sm sm:text-base text-ink leading-snug">${opt.label}</div>
+            ${opt.desc ? `<div class="text-xs text-ink/60 mt-1 leading-relaxed">${opt.desc}</div>` : ''}
           </div>
         `;
 
@@ -993,11 +797,7 @@
       });
 
       const nextBtnText = document.getElementById('next-btn-text');
-      if (currentStepIndex === total - 1) {
-        nextBtnText.textContent = 'Submit & Unlock MC One-Pager';
-      } else {
-        nextBtnText.textContent = 'Continue';
-      }
+      nextBtnText.textContent = currentStepIndex === total - 1 ? 'Submit & Unlock Credentials' : 'Continue';
 
       const quizCard = document.querySelector('#quiz-view > div');
       quizCard.classList.remove('animate-step');
@@ -1007,7 +807,6 @@
 
     function toggleOption(stepId, type, label) {
       let current = state.answers[stepId] || [];
-
       if (type === 'single') {
         state.answers[stepId] = [label];
       } else {
@@ -1015,17 +814,13 @@
           state.answers[stepId] = current.includes(label) ? [] : [label];
         } else {
           current = current.filter(
-            (item) =>
-              item !== 'All locations equally' && item !== 'Not focusing on franchising just yet'
+            (item) => item !== 'All locations equally' && item !== 'Not focusing on franchising just yet'
           );
-          if (current.includes(label)) {
-            state.answers[stepId] = current.filter((item) => item !== label);
-          } else {
-            state.answers[stepId] = [...current, label];
-          }
+          state.answers[stepId] = current.includes(label)
+            ? current.filter((item) => item !== label)
+            : [...current, label];
         }
       }
-
       renderStep();
     }
 
@@ -1045,29 +840,26 @@
     function nextStep() {
       const step = quizSteps[currentStepIndex];
       const selected = state.answers[step.id] || [];
-
       if (selected.length === 0) {
         document.getElementById('step-error-msg').classList.remove('hidden');
         return;
       }
-
       if (step.id === 'reviewers') {
         state.extraNotes = document.getElementById('extra-notes-input').value.trim();
         completeQuestionnaire();
         return;
       }
-
       currentStepIndex++;
       renderStep();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== POST-SUBMISSION & ONE-PAGER ====================
+    // ==================== EMAIL + WHATSAPP DISPATCH ====================
     function buildFormattedSummaryText() {
       const longDate = getTargetProposalDateLong();
-      const lines = [
+      return [
         `*HCC × MC — Discovery Brief Summary*`,
-        `• *Filled By:* ${state.responder}${state.contact ? ` (${state.contact})` : ''}`,
+        `• *Submitted By:* ${state.responder}${state.contact ? ` (${state.contact})` : ''}`,
         `• *Priority Outlets:* ${state.answers.outlets.join(', ')}`,
         `• *#1 Bottleneck:* ${state.answers.bottleneck.join(', ')}`,
         `• *Brand & Packaging:* ${state.answers.brandConsistency.join(', ')}`,
@@ -1076,57 +868,79 @@
         `• *MC Scope:* ${state.answers.agencyRole.join(', ')}`,
         `• *Reviewers:* ${state.answers.reviewers.join(', ')}`,
         state.extraNotes ? `• *Notes:* ${state.extraNotes}` : null,
-        `\n*Proposal Presentation Target:* ${longDate} (5 Days)`,
-        `Credentials: https://www.mcjoint.in`,
-      ].filter(Boolean);
-
-      return lines.join('\n');
+        `
+*Proposal Presentation Target:* ${longDate} (5 Days)`,
+      ].filter(Boolean).join('
+');
     }
 
-    async function dispatchSubmissionInBackground() {
+    async function dispatchSubmissionToSonu() {
+      const longDate = getTargetProposalDateLong();
+      const statusTextEl = document.getElementById('email-status-text');
+
       const payload = {
-        _subject: `HCC × MC Discovery Brief — ${state.responder}`,
+        _subject: `HCC × MC Brief — ${state.responder}`,
+        _captcha: 'false',
         _template: 'table',
-        submittedAt: new Date().toISOString(),
-        responder: state.responder,
-        contact: state.contact || 'Not provided',
-        priorityOutlets: state.answers.outlets.join(', '),
-        topBottleneck: state.answers.bottleneck.join(', '),
-        brandConsistency: state.answers.brandConsistency.join(', '),
-        expansionTarget: state.answers.expansionTarget.join(', '),
-        franchiseNeeds: state.answers.franchiseNeeds.join(', '),
-        mcRole: state.answers.agencyRole.join(', '),
-        reviewers: state.answers.reviewers.join(', '),
-        additionalNotes: state.extraNotes || 'None',
-        proposalTargetDate: getTargetProposalDateLong(),
+        Submitted_By: state.responder,
+        Contact_Details: state.contact || 'Not provided',
+        Priority_Outlets: state.answers.outlets.join(', '),
+        Top_Bottleneck: state.answers.bottleneck.join(', '),
+        Brand_and_Packaging: state.answers.brandConsistency.join(', '),
+        Expansion_Target: state.answers.expansionTarget.join(', '),
+        Franchise_Needs: state.answers.franchiseNeeds.join(', '),
+        MC_Role: state.answers.agencyRole.join(', '),
+        Walkthrough_Reviewers: state.answers.reviewers.join(', '),
+        Additional_Notes: state.extraNotes || 'None',
+        Proposal_Target_Date: longDate,
       };
 
-      // Always persist locally as a reliable backup
       try {
         localStorage.setItem('hcc_mc_discovery_brief', JSON.stringify(payload));
-      } catch (e) {
-        // Ignore storage quota restrictions
+      } catch (e) {}
+
+      // Primary AJAX submission to sonumohkh@gmail.com
+      try {
+        const res = await fetch(SUBMISSION_AJAX_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          if (statusTextEl) statusTextEl.textContent = `Sent to ${SONU_EMAIL}`;
+          return;
+        }
+      } catch (err) {
+        // Fallback to standard hidden form POST if AJAX/CORS is blocked
       }
 
-      // Silently send to configured email/webhook endpoint
-      if (SUBMISSION_ENDPOINT) {
-        try {
-          await fetch(SUBMISSION_ENDPOINT, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify(payload),
-          });
-        } catch (err) {
-          // Fail silently so the user always sees the MC One-Pager seamlessly
-        }
+      // Hidden iframe form POST fallback
+      try {
+        document.getElementById('fb-subject').value = payload._subject;
+        document.getElementById('fb-responder').value = payload.Submitted_By;
+        document.getElementById('fb-contact').value = payload.Contact_Details;
+        document.getElementById('fb-outlets').value = payload.Priority_Outlets;
+        document.getElementById('fb-bottleneck').value = payload.Top_Bottleneck;
+        document.getElementById('fb-brand').value = payload.Brand_and_Packaging;
+        document.getElementById('fb-expansion').value = payload.Expansion_Target;
+        document.getElementById('fb-franchise').value = payload.Franchise_Needs;
+        document.getElementById('fb-role').value = payload.MC_Role;
+        document.getElementById('fb-reviewers').value = payload.Walkthrough_Reviewers;
+        document.getElementById('fb-notes').value = payload.Additional_Notes;
+        document.getElementById('fb-date').value = payload.Proposal_Target_Date;
+        document.getElementById('fallback-post-form').submit();
+        if (statusTextEl) statusTextEl.textContent = `Sent to ${SONU_EMAIL}`;
+      } catch (e) {
+        if (statusTextEl) statusTextEl.textContent = `Ready to send via WhatsApp`;
       }
     }
 
     function completeQuestionnaire() {
-      dispatchSubmissionInBackground();
+      dispatchSubmissionToSonu();
 
       document.getElementById('quiz-view').classList.add('hidden');
       document.getElementById('header-progress-badge').classList.add('hidden');
@@ -1134,8 +948,9 @@
       document.getElementById('header-reset-btn').classList.remove('hidden');
 
       const shortDate = getTargetProposalDate().toUpperCase();
-      const monthDay = getTargetProposalDateShortMonthDay();
+      const monthDay = getTargetProposalDateShortMonthDay().toUpperCase();
       const longDate = getTargetProposalDateLong();
+
       const targetEl = document.getElementById('target-date-display');
       const day5El = document.getElementById('roadmap-day5-date');
       const footerEl = document.getElementById('footer-target-date');
@@ -1143,12 +958,10 @@
       if (day5El) day5El.textContent = monthDay;
       if (footerEl) footerEl.textContent = longDate;
 
-      const firstName = state.responder.startsWith('Joint') ? 'Team HCC' : state.responder.split(' ')[0];
+      const firstName = state.responder.startsWith('Joint') ? 'TEAM HCC' : state.responder.split(' ')[0].toUpperCase();
       document.getElementById('confirm-responder-name').textContent = firstName;
-      document.getElementById('summary-focus-pill').textContent =
-        state.answers.agencyRole[0] || 'Custom Growth Scope';
-      document.getElementById('summary-reviewers-pill').textContent =
-        state.answers.reviewers.join(', ');
+      document.getElementById('summary-focus-pill').textContent = state.answers.agencyRole[0] || 'Custom Growth Scope';
+      document.getElementById('summary-reviewers-pill').textContent = state.answers.reviewers.join(', ');
 
       const snapshotList = document.getElementById('submitted-answers-list');
       snapshotList.innerHTML = '';
@@ -1163,18 +976,14 @@
         { q: 'Desired MC Role', a: state.answers.agencyRole.join(', ') },
         { q: 'Proposal Reviewers', a: state.answers.reviewers.join(', ') },
       ];
-
-      if (state.extraNotes) {
-        summaryRows.push({ q: 'Additional Notes', a: state.extraNotes });
-      }
+      if (state.extraNotes) summaryRows.push({ q: 'Additional Notes', a: state.extraNotes });
 
       summaryRows.forEach((row) => {
         const div = document.createElement('div');
-        div.className =
-          'flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-2 px-3 rounded-xl bg-chaiCream/60 border border-espresso/5';
+        div.className = 'flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-2.5 px-4 bg-surface border border-line';
         div.innerHTML = `
-          <span class="font-semibold text-espresso/65 shrink-0">${row.q}:</span>
-          <span class="font-medium text-espresso sm:text-right">${row.a}</span>
+          <span class="font-semibold text-ink/60 shrink-0">${row.q}</span>
+          <span class="font-medium text-ink sm:text-right">${row.a}</span>
         `;
         snapshotList.appendChild(div);
       });
@@ -1186,11 +995,8 @@
     function toggleBriefDrawer() {
       const list = document.getElementById('submitted-answers-list');
       const label = document.getElementById('toggle-drawer-label');
-      const chevron = document.getElementById('toggle-drawer-chevron');
       const isHidden = list.classList.toggle('hidden');
-
-      label.textContent = isHidden ? 'View Recorded Brief Answers' : 'Hide Recorded Answers';
-      chevron.classList.toggle('rotate-180', !isHidden);
+      label.textContent = isHidden ? 'View Answers' : 'Hide Answers';
     }
 
     function resetQuestionnaire() {
@@ -1207,35 +1013,27 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== WHATSAPP DIRECT SEND & COPY ====================
     function sendViaWhatsApp() {
       const encoded = encodeURIComponent(buildFormattedSummaryText());
-      const waUrl = SONU_WHATSAPP_NUMBER
-        ? `https://wa.me/${SONU_WHATSAPP_NUMBER}?text=${encoded}`
-        : `https://wa.me/?text=${encoded}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${SONU_WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
     }
 
     function copyWhatsAppSummary() {
       const textToCopy = buildFormattedSummaryText();
-
       const tempTextArea = document.createElement('textarea');
       tempTextArea.value = textToCopy;
       tempTextArea.style.position = 'fixed';
       tempTextArea.style.left = '-9999px';
       document.body.appendChild(tempTextArea);
       tempTextArea.select();
-
       try {
         document.execCommand('copy');
-        showToast('Brief summary copied! Ready to paste in WhatsApp.');
+        showToast('Brief copied to clipboard');
         const btnText = document.getElementById('copy-wa-text');
-        btnText.textContent = 'Copied!';
-        setTimeout(() => {
-          btnText.textContent = 'Copy Summary';
-        }, 2500);
+        btnText.textContent = 'Copied';
+        setTimeout(() => { btnText.textContent = 'Copy Summary'; }, 2500);
       } catch (err) {
-        showToast('Unable to copy automatically—please use Print / Save PDF.');
+        showToast('Use Save / Print PDF');
       } finally {
         document.body.removeChild(tempTextArea);
       }
@@ -1246,487 +1044,11 @@
       document.getElementById('toast-message').textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
       toast.classList.add('opacity-100', 'translate-y-0');
-
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 3000);
+      }, 2800);
     }
-
-    // Check URL hash on load
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.location.hash === '#step-1') {
-        const contactField = document.getElementById('contact-input');
-        if (contactField) contactField.focus();
-      }
-    });
   </script>
-</body>
-</html>
-1-Pager Landing File (index.html)
-
-
-index-v2
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC × HCC | Strategic Brief &amp; Market Architecture</title>
-  <!-- Google Fonts: Anton (Architectural Display) & Inter (Editorial UI & Micro-Labels) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Anton', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            stoneBg: '#F6F5F2',
-            obsidian: '#0E0E0E',
-            charcoal: '#242424',
-            hairline: '#DCDAD5',
-            chaiAmber: '#C86D2D',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F6F5F2;
-      color: #0E0E0E;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .font-display {
-      letter-spacing: 0.015em;
-    }
-
-    /* Subtle architectural grid texture */
-    .arch-grid {
-      background-image: linear-gradient(to right, rgba(14, 14, 14, 0.04) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(14, 14, 14, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #0E0E0E !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-flat {
-        box-shadow: none !important;
-      }
-    }
-  </style>
-</head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-obsidian selection:text-white">
-
-  <!-- ==================== 1. TOP ARCHITECTURAL BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-stoneBg/95 backdrop-blur-md border-b border-hairline no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Co-Brand Lockup: MC × HCC -->
-      <div class="flex items-center gap-3">
-        <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="flex items-center">
-          <img
-            src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-            alt="MC"
-            class="h-7 w-auto object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
-          />
-          <span class="hidden items-center justify-center bg-obsidian text-white font-display text-lg px-2.5 py-0.5 tracking-wider">MC</span>
-        </a>
-
-        <span class="text-obsidian/35 font-mono text-xs">×</span>
-
-        <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-full overflow-hidden border border-obsidian/20 bg-obsidian flex items-center justify-center shrink-0">
-            <img
-              src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-              alt="Hyderabad Chai Company"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <span class="hidden w-full h-full items-center justify-center font-display text-[10px] text-white">HCC</span>
-          </div>
-          <span class="font-display text-lg tracking-wider text-obsidian">HCC</span>
-        </div>
-
-        <span class="hidden md:inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-obsidian/55 border-l border-hairline pl-3 ml-1">
-          STRATEGIC BRIEF // HYDERABAD 2026
-        </span>
-      </div>
-
-      <!-- Direct Survey Jump CTA -->
-      <a
-        href="HCC-Survey.html"
-        class="inline-flex items-center gap-2 bg-obsidian hover:bg-chaiAmber text-white text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-2.5 rounded-lg transition-colors duration-200"
-      >
-        <span>Launch Survey</span>
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN DOCUMENT CONTAINER ==================== -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-    <div class="bg-white border border-hairline rounded-2xl overflow-hidden shadow-sm print-flat">
-
-      <!-- ==================== 2. HERO BLOCK ==================== -->
-      <section class="p-6 sm:p-12 border-b border-hairline arch-grid relative">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div class="inline-flex items-center gap-2.5 bg-obsidian text-white px-3.5 py-1.5 rounded-md text-[10px] font-semibold uppercase tracking-[0.2em]">
-            <span class="w-1.5 h-1.5 rounded-full bg-chaiAmber"></span>
-            <span>CREATIVE, DIGITAL &amp; OPERATIONS BRIEF</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl overflow-hidden border border-obsidian/15 bg-obsidian flex items-center justify-center shrink-0">
-              <img
-                src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-                alt="HCC"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="hidden w-full h-full items-center justify-center font-display text-sm text-white">HCC</span>
-            </div>
-            <span class="text-obsidian/30 font-bold">×</span>
-            <div class="h-11 px-3 rounded-xl border border-obsidian/15 bg-white flex items-center justify-center">
-              <img
-                src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-                alt="MC"
-                class="h-6 w-auto object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
-              />
-              <span class="hidden font-display text-xl text-obsidian">MC</span>
-            </div>
-          </div>
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-6xl md:text-[64px] uppercase text-obsidian leading-[0.98] max-w-4xl mb-6">
-          MC × HCC: ARCHITECTING HYDERABAD’S NEXT ICONIC CHAI &amp; QSR FRANCHISE.
-        </h1>
-
-        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl mb-8">
-          Prepared for <strong class="text-obsidian font-semibold">Majaz, Mujhtaba &amp; Mumtaz Hussain</strong>. Hyderabad Chai Company has already proven high-velocity consumer pull on the ground. Our mandate at <strong class="text-obsidian font-semibold">MC</strong> is to engineer the brand systems, digital infrastructure, and turnkey launch architecture required to turn HCC from a multi-outlet favorite into a repeatable franchise network.
-        </p>
-
-        <!-- Clean Metadata Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 border border-hairline rounded-xl bg-stoneBg/80 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-          <div class="p-4">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian/50 mb-1">
-              ACTIVE FOOTPRINT
-            </span>
-            <span class="font-display text-xl text-obsidian tracking-wide">
-              4 HYDERABAD HUBS
-            </span>
-            <span class="block text-xs text-charcoal/70 mt-0.5">
-              Tolichowki • Mehdipatnam • Attapur • Chaderghat
-            </span>
-          </div>
-          <div class="p-4">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian/50 mb-1">
-              OPERATIONAL CADENCE
-            </span>
-            <span class="font-display text-xl text-obsidian tracking-wide">
-              05:00 – 00:00 DAILY OPS
-            </span>
-            <span class="block text-xs text-charcoal/70 mt-0.5">
-              High-frequency morning to midnight throughput
-            </span>
-          </div>
-          <div class="p-4">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian/50 mb-1">
-              DIGITAL ASSET
-            </span>
-            <span class="font-display text-xl text-chaiAmber tracking-wide">
-              HCCCAFE.COM
-            </span>
-            <span class="block text-xs text-charcoal/70 mt-0.5">
-              Ready for flagship &amp; franchise funnel conversion
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 3. SECTION 01 // OUR UNDERSTANDING OF HCC ==================== -->
-      <section class="p-6 sm:p-12 border-b border-hairline">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chaiAmber">
-            SECTION 01 // MARKET &amp; BRAND DIAGNOSTIC
-          </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian/45">
-            FOUNDER AUDIT
-          </span>
-        </div>
-
-        <h2 class="font-display text-3xl sm:text-4xl uppercase text-obsidian mb-8">
-          OUR UNDERSTANDING OF HCC.
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Column 1: The Operational & Product Moat -->
-          <div class="border border-hairline rounded-xl p-6 bg-stoneBg/50 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-hairline">
-                <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-obsidian">
-                  01A // THE PRODUCT &amp; RITUAL MOAT
-                </span>
-                <span class="w-2 h-2 rounded-full bg-obsidian"></span>
-              </div>
-              <h3 class="font-display text-2xl uppercase text-obsidian mb-3">
-                AUTHENTIC HYDERABADI CRAFT WITH DAILY HABIT VELOCITY
-              </h3>
-              <p class="text-sm text-charcoal/80 leading-relaxed mb-4">
-                Unlike generic café chains, HCC commands genuine daily habit across distinct Hyderabad micro-markets—from early-morning runners and commuters at 5:00 AM to late-night groups at midnight.
-              </p>
-              <ul class="space-y-2.5 text-xs text-charcoal/85">
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Signature Menu Anchors:</strong> Balanced Hyderabadi Chai paired with high-margin accompaniments—<em>Malai Bun, Maska Bun, and Mumbai Poha</em>.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Format Versatility:</strong> Proven traction across both high-turnover quick-stop formats (<em>Tolichowki</em>) and expanded sit-down flagship setups (<em>Mehdipatnam, Shivarampally/Attapur, Chaderghat</em>).</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Column 2: The Franchisor Inflection Point -->
-          <div class="border border-obsidian rounded-xl p-6 bg-obsidian text-white flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
-                <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-chaiAmber">
-                  01B // THE FRANCHISOR INFLECTION POINT
-                </span>
-                <span class="w-2 h-2 rounded-full bg-chaiAmber"></span>
-              </div>
-              <h3 class="font-display text-2xl uppercase text-white mb-3">
-                FROM MULTI-OUTLET OPERATOR TO SCALABLE FRANCHISOR
-              </h3>
-              <p class="text-sm text-white/80 leading-relaxed mb-4">
-                When an F&amp;B brand crosses four branches and prepares to onboard franchise partners, word-of-mouth alone is no longer enough. Franchisees buy <strong class="text-white">predictable systems, visual authority, and turnkey launch support</strong>.
-              </p>
-              <ul class="space-y-2.5 text-xs text-white/85">
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Standardization Gap:</strong> Unifying cups, takeaway packaging, menu boards, and storefront grammar so Store #15 looks identical to Store #1.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Digital Conversion Engine:</strong> Transforming <span class="underline decoration-chaiAmber">hcccafe.com</span> into an investor-grade flagship that captures both local footfall and qualified franchise leads.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 4. SECTION 02 // THE SCALE MANDATE (3 PILLARS) ==================== -->
-      <section class="p-6 sm:p-12 border-b border-hairline">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chaiAmber">
-            SECTION 02 // MARKET ARCHITECTURE
-          </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian/45">
-            MC EXECUTION PILLARS
-          </span>
-        </div>
-
-        <h2 class="font-display text-3xl sm:text-4xl uppercase text-obsidian mb-8">
-          THE SCALE MANDATE.
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <!-- Pillar 01 -->
-          <div class="border border-hairline rounded-xl p-6 bg-white flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-xs font-bold text-obsidian bg-stoneBg border border-hairline px-2.5 py-1 rounded mb-4">
-                01 / BRAND SYSTEMS
-              </span>
-              <h3 class="font-display text-2xl uppercase text-obsidian leading-tight mb-3">
-                BRAND SYSTEMS &amp; PACKAGING ARCHITECTURE
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                Cohesive storefront visual language, menu engineering, and high-recall takeaway &amp; delivery packaging built for multi-outlet replication and instant Instagram recall.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-              Cups • Snack Boxes • Store Signage
-            </div>
-          </div>
-
-          <!-- Pillar 02 -->
-          <div class="border border-hairline rounded-xl p-6 bg-white flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-xs font-bold text-obsidian bg-stoneBg border border-hairline px-2.5 py-1 rounded mb-4">
-                02 / DIGITAL INFRASTRUCTURE
-              </span>
-              <h3 class="font-display text-2xl uppercase text-obsidian leading-tight mb-3">
-                DIGITAL FLAGSHIP &amp; LOCAL DISCOVERY INFRASTRUCTURE
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                Re-architecting <strong class="text-obsidian">hcccafe.com</strong> into a high-converting digital flagship with an interactive branch locator, Google Business SEO across every pin code, and an automated Franchise Inquiry funnel.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-              hcccafe.com • Local SEO • Lead Funnel
-            </div>
-          </div>
-
-          <!-- Pillar 03 -->
-          <div class="border border-hairline rounded-xl p-6 bg-white flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-xs font-bold text-obsidian bg-stoneBg border border-hairline px-2.5 py-1 rounded mb-4">
-                03 / ON-GROUND EXECUTION
-              </span>
-              <h3 class="font-display text-2xl uppercase text-obsidian leading-tight mb-3">
-                TURNKEY LAUNCH PLAYBOOKS &amp; CONTENT ENGINE
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                High-velocity short-form video, hyperlocal launch activations, and repeatable “Franchise-in-a-Box” opening kits engineered to pack every new branch from Day 1.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-              Reels Engine • PR &amp; Launch Ops
-            </div>
-          </div>
-        </div>
-
-        <!-- Category Proof Strip: FMCG / QSR Franchise Credentials -->
-        <div class="border border-hairline rounded-xl p-5 sm:p-6 bg-stoneBg flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-chaiAmber block mb-1">
-              PROVEN FMCG &amp; BEVERAGE QSR TRACK RECORD
-            </span>
-            <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
-              Built on direct category execution for <strong class="text-obsidian">The ThickShake Factory</strong> (driving <strong class="text-obsidian">12 franchisee closures in 9 months</strong> alongside QSR franchise collateral) and <strong class="text-obsidian">FreakShakeBro</strong> (complete brand identity, packaging architecture, and multi-outlet rollout).
-            </p>
-          </div>
-          <a
-            href="https://www.mcjoint.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-obsidian hover:text-chaiAmber underline underline-offset-4 transition-colors"
-          >
-            <span>MC Body of Work</span>
-            <span>↗</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ==================== 5. SECTION 03 // THE 5-DAY PROPOSAL PROTOCOL & PRIMARY CTA ==================== -->
-      <section class="p-6 sm:p-12 bg-obsidian text-white">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chaiAmber">
-            SECTION 03 // NEXT STEPS
-          </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-white/50">
-            5-DAY TURNAROUND
-          </span>
-        </div>
-
-        <h2 class="font-display text-3xl sm:text-5xl uppercase text-white leading-none mb-4">
-          THE 5-DAY PROPOSAL PROTOCOL.
-        </h2>
-        <p class="text-sm sm:text-base text-white/75 max-w-2xl mb-8 leading-relaxed">
-          Before we put numbers or creative concepts on paper, we want 2 minutes of direct alignment from Majaz, Mujhtaba, and Mumtaz on store priorities and your franchising timeline.
-        </p>
-
-        <!-- 3-Step Cadence Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-          <div class="border border-white/15 rounded-xl p-5 bg-white/5">
-            <span class="block font-mono text-xs font-bold text-chaiAmber mb-2">STEP 01 // TODAY</span>
-            <h3 class="font-display text-xl uppercase text-white mb-1.5">
-              2-MIN FOUNDER ALIGNMENT BRIEF
-            </h3>
-            <p class="text-xs text-white/70 leading-relaxed">
-              Complete the interactive discovery survey covering your 4 active hubs, packaging priorities, and franchisor roadmap.
-            </p>
-          </div>
-
-          <div class="border border-white/15 rounded-xl p-5 bg-white/5">
-            <span class="block font-mono text-xs font-bold text-chaiAmber mb-2">STEP 02 // INSTANT UNLOCK</span>
-            <h3 class="font-display text-xl uppercase text-white mb-1.5">
-              MC CREDENTIALS &amp; CASE STUDY BRIEF
-            </h3>
-            <p class="text-xs text-white/70 leading-relaxed">
-              Immediately upon submission, unlock MC’s QSR franchise credentials one-pager and lock in your proposal presentation date.
-            </p>
-          </div>
-
-          <div class="border border-white/15 rounded-xl p-5 bg-white/5">
-            <span class="block font-mono text-xs font-bold text-chaiAmber mb-2">STEP 03 // DAY 5</span>
-            <h3 class="font-display text-xl uppercase text-white mb-1.5">
-              TAILORED PROPOSAL PRESENTED IN 5 DAYS
-            </h3>
-            <p class="text-xs text-white/70 leading-relaxed">
-              Our studio presents a custom roadmap, modular scope, and commercial structure built specifically for HCC’s next growth phase.
-            </p>
-          </div>
-        </div>
-
-        <!-- Primary & Secondary Survey CTAs -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2 no-print">
-          <a
-            href="HCC-Survey.html"
-            class="inline-flex items-center justify-center gap-3 bg-chaiAmber hover:bg-white text-white hover:text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] px-7 py-4 rounded-xl shadow-lg transition-all duration-200"
-          >
-            <span>START THE HCC × MC INTERACTIVE SURVEY</span>
-            <span aria-hidden="true" class="text-base leading-none">→</span>
-          </a>
-
-          <a
-            href="HCC-Survey.html#step-1"
-            class="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white text-white/85 hover:text-white text-xs font-semibold uppercase tracking-[0.14em] px-5 py-4 rounded-xl transition-colors duration-200"
-          >
-            <span>Jump Directly to Brief</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ==================== 6. FOOTER ==================== -->
-      <footer class="px-6 sm:px-12 py-6 bg-stoneBg border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-obsidian/65">
-        <div class="flex items-center gap-2.5 text-center sm:text-left">
-          <span class="font-semibold text-obsidian">MC</span>
-          <span>— Creative, Digital &amp; Operations Studio • Hyderabad •</span>
-          <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-obsidian transition-colors">
-            www.mcjoint.in
-          </a>
-        </div>
-
-        <!-- Grayscale-to-color hover credit treatment (strictly "MC", zero "MC JOINT" text) -->
-        <a
-          href="https://www.mcjoint.in"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-white hover:border-obsidian transition-all duration-300"
-        >
-          <img
-            src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-            alt="MC"
-            class="h-4 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-            onerror="this.style.display='none';"
-          />
-          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian/60 group-hover:text-obsidian transition-colors duration-300">
-            
-          </span>
-        </a>
-      </footer>
-
-    </div>
-  </main>
-
 </body>
 </html>
