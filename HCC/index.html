@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC × HCC | Strategic Brief &amp; Market Architecture</title>
-  <!-- Google Fonts: Anton (Architectural Display) & Inter (Editorial UI & Micro-Labels) -->
+  <title>MC × HCC — Brand &amp; Growth Architecture</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,11 +17,12 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            stoneBg: '#F6F5F2',
-            obsidian: '#0E0E0E',
-            charcoal: '#242424',
-            hairline: '#DCDAD5',
-            chaiAmber: '#C86D2D',
+            ink: '#0A0A0A',
+            paper: '#FFFFFF',
+            surface: '#F7F7F5',
+            line: '#E4E4E0',
+            accent: '#D9381E',
+            amber: '#C86D2D',
           },
         },
       },
@@ -31,43 +30,24 @@
   </script>
   <style>
     body {
-      background-color: #F6F5F2;
-      color: #0E0E0E;
+      background-color: #FFFFFF;
+      color: #0A0A0A;
       -webkit-tap-highlight-color: transparent;
     }
-
     .font-display {
-      letter-spacing: 0.015em;
+      letter-spacing: 0.01em;
     }
-
-    /* Subtle architectural grid texture */
-    .arch-grid {
-      background-image: linear-gradient(to right, rgba(14, 14, 14, 0.04) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(14, 14, 14, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
     @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #0E0E0E !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-flat {
-        box-shadow: none !important;
-      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-obsidian selection:text-white">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-ink selection:text-white">
 
-  <!-- ==================== 1. TOP ARCHITECTURAL BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-stoneBg/95 backdrop-blur-md border-b border-hairline no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Co-Brand Lockup: MC × HCC -->
-      <div class="flex items-center gap-3">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line no-print">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
         <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="flex items-center">
           <img
             src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
@@ -75,389 +55,239 @@
             class="h-7 w-auto object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
           />
-          <span class="hidden items-center justify-center bg-obsidian text-white font-display text-lg px-2.5 py-0.5 tracking-wider">MC</span>
+          <span class="hidden items-center justify-center bg-ink text-white font-display text-lg px-2.5 py-0.5">MC</span>
         </a>
-
-        <span class="text-obsidian/35 font-mono text-xs">×</span>
-
+        <span class="text-ink/30 text-sm">/</span>
         <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-full overflow-hidden border border-obsidian/20 bg-obsidian flex items-center justify-center shrink-0">
-            <img
-              src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-              alt="Hyderabad Chai Company"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <span class="hidden w-full h-full items-center justify-center font-display text-[10px] text-white">HCC</span>
-          </div>
-          <span class="font-display text-lg tracking-wider text-obsidian">HCC</span>
+          <img
+            src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
+            alt="HCC"
+            class="w-7 h-7 rounded-full object-cover border border-line"
+            onerror="this.style.display='none';"
+          />
+          <span class="font-display text-lg tracking-wide text-ink">HYDERABAD CHAI COMPANY</span>
         </div>
-
-        <span class="hidden md:inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-obsidian/55 border-l border-hairline pl-3 ml-1">
-          STRATEGIC BRIEF // HYDERABAD 2026
-        </span>
       </div>
 
-      <!-- Direct Survey Jump CTA -->
       <a
         href="HCC-Survey.html"
-        class="inline-flex items-center gap-2 bg-obsidian hover:bg-chaiAmber text-white text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-2.5 rounded-lg transition-colors duration-200"
+        class="inline-flex items-center gap-2 bg-ink hover:bg-amber text-white text-xs font-semibold uppercase tracking-widest px-4 py-2.5 transition-colors"
       >
-        <span>Launch Survey</span>
-        <span aria-hidden="true">→</span>
+        <span>Take the 2-Min Brief</span>
+        <span>→</span>
       </a>
     </div>
   </header>
 
-  <!-- ==================== MAIN DOCUMENT CONTAINER ==================== -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-    <div class="bg-white border border-hairline rounded-2xl overflow-hidden shadow-sm print-flat">
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
 
-      <!-- ==================== 2. HERO BLOCK ==================== -->
-      <section class="p-6 sm:p-12 border-b border-hairline arch-grid relative">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div class="inline-flex items-center gap-2.5 bg-obsidian text-white px-3.5 py-1.5 rounded-md text-[10px] font-semibold uppercase tracking-[0.2em]">
-            <span class="w-1.5 h-1.5 rounded-full bg-chaiAmber"></span>
-            <span>CREATIVE, DIGITAL &amp; OPERATIONS BRIEF</span>
-          </div>
+    <!-- HERO SECTION -->
+    <section class="pb-12 border-b border-line">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber">
+          PREPARED FOR MAJAZ, MUJHTABA &amp; MUMTAZ HUSSAIN
+        </span>
+        <span class="text-xs font-medium text-ink/50">
+          HYDERABAD • 2026
+        </span>
+      </div>
 
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl overflow-hidden border border-obsidian/15 bg-obsidian flex items-center justify-center shrink-0">
-              <img
-                src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-                alt="HCC"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="hidden w-full h-full items-center justify-center font-display text-sm text-white">HCC</span>
-            </div>
-            <span class="text-obsidian/30 font-bold">×</span>
-            <div class="h-11 px-3 rounded-xl border border-obsidian/15 bg-white flex items-center justify-center">
-              <img
-                src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-                alt="MC"
-                class="h-6 w-auto object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
-              />
-              <span class="hidden font-display text-xl text-obsidian">MC</span>
-            </div>
-          </div>
+      <h1 class="font-display text-5xl sm:text-7xl uppercase text-ink leading-[0.95] max-w-4xl mb-6">
+        WE BUILD BRANDS THAT SCALE ON THE GROUND AND ONLINE.
+      </h1>
+
+      <p class="text-base sm:text-xl text-ink/75 leading-relaxed max-w-3xl mb-10">
+        Hyderabad Chai Company already owns the hardest part of hospitality: real daily demand from 5:00 AM to midnight. At <strong class="text-ink font-semibold">MC</strong>, we turn that street-level traction into a sharp visual identity, a high-converting digital flagship (<strong class="text-ink font-semibold">hcccafe.com</strong>), and a repeatable launch system ready for franchising.
+      </p>
+
+      <!-- KEY METRICS / SNAPSHOT -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 border-t border-b border-line divide-y sm:divide-y-0 sm:divide-x divide-line">
+        <div class="py-5 sm:pr-6">
+          <span class="block text-[11px] font-bold uppercase tracking-widest text-ink/45 mb-1">CURRENT FOOTPRINT</span>
+          <span class="font-display text-2xl text-ink">4 HYDERABAD OUTLETS</span>
+          <span class="block text-xs text-ink/60 mt-1">Tolichowki • Mehdipatnam • Attapur • Chaderghat</span>
+        </div>
+        <div class="py-5 sm:px-6">
+          <span class="block text-[11px] font-bold uppercase tracking-widest text-ink/45 mb-1">DAILY OPERATING WINDOW</span>
+          <span class="font-display text-2xl text-ink">19 HOURS / DAY</span>
+          <span class="block text-xs text-ink/60 mt-1">5:00 AM morning rush through midnight crowds</span>
+        </div>
+        <div class="py-5 sm:pl-6">
+          <span class="block text-[11px] font-bold uppercase tracking-widest text-ink/45 mb-1">NEXT MILESTONE</span>
+          <span class="font-display text-2xl text-amber">FRANCHISE READINESS</span>
+          <span class="block text-xs text-ink/60 mt-1">Standardized brand, digital &amp; store launch kit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: OUR READ ON HCC -->
+    <section class="py-12 border-b border-line">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">01 / OUR READ</span>
+          <h2 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-none">
+            WHAT MAKES HCC WORK — AND WHAT COMES NEXT.
+          </h2>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-6xl md:text-[64px] uppercase text-obsidian leading-[0.98] max-w-4xl mb-6">
-          MC × HCC: ARCHITECTING HYDERABAD’S NEXT ICONIC CHAI &amp; QSR FRANCHISE.
-        </h1>
-
-        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-3xl mb-8">
-          Prepared for <strong class="text-obsidian font-semibold">Majaz, Mujhtaba &amp; Mumtaz Hussain</strong>. Hyderabad Chai Company has already proven high-velocity consumer pull on the ground. Our mandate at <strong class="text-obsidian font-semibold">MC</strong> is to engineer the brand systems, digital infrastructure, and turnkey launch architecture required to turn HCC from a multi-outlet favorite into a repeatable franchise network.
-        </p>
-
-        <!-- Clean Metadata Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 border border-hairline rounded-xl bg-stoneBg/80 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-          <div class="p-4">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian/50 mb-1">
-              ACTIVE FOOTPRINT
-            </span>
-            <span class="font-display text-xl text-obsidian tracking-wide">
-              4 HYDERABAD HUBS
-            </span>
-            <span class="block text-xs text-charcoal/70 mt-0.5">
-              Tolichowki • Mehdipatnam • Attapur • Chaderghat
-            </span>
+        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-surface p-6 border border-line">
+            <h3 class="font-display text-xl uppercase text-ink mb-3">THE DAILY HABIT ENGINE</h3>
+            <p class="text-sm text-ink/75 leading-relaxed mb-4">
+              HCC has built genuine neighborhood loyalty around balanced Hyderabadi chai and high-repeat staples—<strong>Malai Bun, Maska Bun, and Mumbai Poha</strong>—proving both quick-stop velocity (Tolichowki) and flagship sit-down appeal (Mehdipatnam &amp; Attapur).
+            </p>
+            <span class="text-xs font-semibold text-ink">Strong product-market fit across 4 micro-markets.</span>
           </div>
-          <div class="p-4">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian/50 mb-1">
-              OPERATIONAL CADENCE
-            </span>
-            <span class="font-display text-xl text-obsidian tracking-wide">
-              05:00 – 00:00 DAILY OPS
-            </span>
-            <span class="block text-xs text-charcoal/70 mt-0.5">
-              High-frequency morning to midnight throughput
-            </span>
-          </div>
-          <div class="p-4">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian/50 mb-1">
-              DIGITAL ASSET
-            </span>
-            <span class="font-display text-xl text-chaiAmber tracking-wide">
-              HCCCAFE.COM
-            </span>
-            <span class="block text-xs text-charcoal/70 mt-0.5">
-              Ready for flagship &amp; franchise funnel conversion
-            </span>
+
+          <div class="bg-ink text-white p-6">
+            <h3 class="font-display text-xl uppercase text-amber mb-3">THE FRANCHISE LEAP</h3>
+            <p class="text-sm text-white/80 leading-relaxed mb-4">
+              Moving from 4 founder-run outlets to a franchise model requires systems that replicate without you in the room: unified cups &amp; packaging, local search dominance, and an investor-ready website at <strong>hcccafe.com</strong>.
+            </p>
+            <span class="text-xs font-semibold text-white">Franchisees invest in clarity, recall &amp; launch speed.</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ==================== 3. SECTION 01 // OUR UNDERSTANDING OF HCC ==================== -->
-      <section class="p-6 sm:p-12 border-b border-hairline">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chaiAmber">
-            SECTION 01 // MARKET &amp; BRAND DIAGNOSTIC
-          </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian/45">
-            FOUNDER AUDIT
-          </span>
-        </div>
-
-        <h2 class="font-display text-3xl sm:text-4xl uppercase text-obsidian mb-8">
-          OUR UNDERSTANDING OF HCC.
+    <!-- SECTION 02: WHAT MC DELIVERS -->
+    <section class="py-12 border-b border-line">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">02 / CAPABILITIES</span>
+        <h2 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-none">
+          THREE LEVERS TO SCALE HCC.
         </h2>
+      </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Column 1: The Operational & Product Moat -->
-          <div class="border border-hairline rounded-xl p-6 bg-stoneBg/50 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-hairline">
-                <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-obsidian">
-                  01A // THE PRODUCT &amp; RITUAL MOAT
-                </span>
-                <span class="w-2 h-2 rounded-full bg-obsidian"></span>
-              </div>
-              <h3 class="font-display text-2xl uppercase text-obsidian mb-3">
-                AUTHENTIC HYDERABADI CRAFT WITH DAILY HABIT VELOCITY
-              </h3>
-              <p class="text-sm text-charcoal/80 leading-relaxed mb-4">
-                Unlike generic café chains, HCC commands genuine daily habit across distinct Hyderabad micro-markets—from early-morning runners and commuters at 5:00 AM to late-night groups at midnight.
-              </p>
-              <ul class="space-y-2.5 text-xs text-charcoal/85">
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Signature Menu Anchors:</strong> Balanced Hyderabadi Chai paired with high-margin accompaniments—<em>Malai Bun, Maska Bun, and Mumbai Poha</em>.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Format Versatility:</strong> Proven traction across both high-turnover quick-stop formats (<em>Tolichowki</em>) and expanded sit-down flagship setups (<em>Mehdipatnam, Shivarampally/Attapur, Chaderghat</em>).</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Column 2: The Franchisor Inflection Point -->
-          <div class="border border-obsidian rounded-xl p-6 bg-obsidian text-white flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
-                <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-chaiAmber">
-                  01B // THE FRANCHISOR INFLECTION POINT
-                </span>
-                <span class="w-2 h-2 rounded-full bg-chaiAmber"></span>
-              </div>
-              <h3 class="font-display text-2xl uppercase text-white mb-3">
-                FROM MULTI-OUTLET OPERATOR TO SCALABLE FRANCHISOR
-              </h3>
-              <p class="text-sm text-white/80 leading-relaxed mb-4">
-                When an F&amp;B brand crosses four branches and prepares to onboard franchise partners, word-of-mouth alone is no longer enough. Franchisees buy <strong class="text-white">predictable systems, visual authority, and turnkey launch support</strong>.
-              </p>
-              <ul class="space-y-2.5 text-xs text-white/85">
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Standardization Gap:</strong> Unifying cups, takeaway packaging, menu boards, and storefront grammar so Store #15 looks identical to Store #1.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="font-mono font-bold text-chaiAmber">→</span>
-                  <span><strong>Digital Conversion Engine:</strong> Transforming <span class="underline decoration-chaiAmber">hcccafe.com</span> into an investor-grade flagship that captures both local footfall and qualified franchise leads.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 4. SECTION 02 // THE SCALE MANDATE (3 PILLARS) ==================== -->
-      <section class="p-6 sm:p-12 border-b border-hairline">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chaiAmber">
-            SECTION 02 // MARKET ARCHITECTURE
-          </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-obsidian/45">
-            MC EXECUTION PILLARS
-          </span>
-        </div>
-
-        <h2 class="font-display text-3xl sm:text-4xl uppercase text-obsidian mb-8">
-          THE SCALE MANDATE.
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <!-- Pillar 01 -->
-          <div class="border border-hairline rounded-xl p-6 bg-white flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-xs font-bold text-obsidian bg-stoneBg border border-hairline px-2.5 py-1 rounded mb-4">
-                01 / BRAND SYSTEMS
-              </span>
-              <h3 class="font-display text-2xl uppercase text-obsidian leading-tight mb-3">
-                BRAND SYSTEMS &amp; PACKAGING ARCHITECTURE
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                Cohesive storefront visual language, menu engineering, and high-recall takeaway &amp; delivery packaging built for multi-outlet replication and instant Instagram recall.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-              Cups • Snack Boxes • Store Signage
-            </div>
-          </div>
-
-          <!-- Pillar 02 -->
-          <div class="border border-hairline rounded-xl p-6 bg-white flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-xs font-bold text-obsidian bg-stoneBg border border-hairline px-2.5 py-1 rounded mb-4">
-                02 / DIGITAL INFRASTRUCTURE
-              </span>
-              <h3 class="font-display text-2xl uppercase text-obsidian leading-tight mb-3">
-                DIGITAL FLAGSHIP &amp; LOCAL DISCOVERY INFRASTRUCTURE
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                Re-architecting <strong class="text-obsidian">hcccafe.com</strong> into a high-converting digital flagship with an interactive branch locator, Google Business SEO across every pin code, and an automated Franchise Inquiry funnel.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-              hcccafe.com • Local SEO • Lead Funnel
-            </div>
-          </div>
-
-          <!-- Pillar 03 -->
-          <div class="border border-hairline rounded-xl p-6 bg-white flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-xs font-bold text-obsidian bg-stoneBg border border-hairline px-2.5 py-1 rounded mb-4">
-                03 / ON-GROUND EXECUTION
-              </span>
-              <h3 class="font-display text-2xl uppercase text-obsidian leading-tight mb-3">
-                TURNKEY LAUNCH PLAYBOOKS &amp; CONTENT ENGINE
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
-                High-velocity short-form video, hyperlocal launch activations, and repeatable “Franchise-in-a-Box” opening kits engineered to pack every new branch from Day 1.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian/60">
-              Reels Engine • PR &amp; Launch Ops
-            </div>
-          </div>
-        </div>
-
-        <!-- Category Proof Strip: FMCG / QSR Franchise Credentials -->
-        <div class="border border-hairline rounded-xl p-5 sm:p-6 bg-stoneBg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="border border-line p-6 flex flex-col justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-chaiAmber block mb-1">
-              PROVEN FMCG &amp; BEVERAGE QSR TRACK RECORD
-            </span>
-            <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
-              Built on direct category execution for <strong class="text-obsidian">The ThickShake Factory</strong> (driving <strong class="text-obsidian">12 franchisee closures in 9 months</strong> alongside QSR franchise collateral) and <strong class="text-obsidian">FreakShakeBro</strong> (complete brand identity, packaging architecture, and multi-outlet rollout).
+            <span class="text-xs font-bold text-ink/40 block mb-3">01</span>
+            <h3 class="font-display text-2xl uppercase text-ink mb-2">BRAND &amp; PACKAGING SYSTEM</h3>
+            <p class="text-sm text-ink/70 leading-relaxed">
+              Consistent takeaway cups, snack boxes, menu boards, and storefront guidelines so every new outlet looks unmistakably HCC from day one.
             </p>
           </div>
-          <a
-            href="https://www.mcjoint.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-obsidian hover:text-chaiAmber underline underline-offset-4 transition-colors"
-          >
-            <span>MC Body of Work</span>
-            <span>↗</span>
-          </a>
+          <div class="mt-6 pt-4 border-t border-line text-xs font-semibold text-ink/60">
+            Cups • Packaging • Store Signage
+          </div>
         </div>
-      </section>
 
-      <!-- ==================== 5. SECTION 03 // THE 5-DAY PROPOSAL PROTOCOL & PRIMARY CTA ==================== -->
-      <section class="p-6 sm:p-12 bg-obsidian text-white">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-chaiAmber">
-            SECTION 03 // NEXT STEPS
+        <div class="border border-line p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-ink/40 block mb-3">02</span>
+            <h3 class="font-display text-2xl uppercase text-ink mb-2">HCCCAFE.COM &amp; LOCAL SEO</h3>
+            <p class="text-sm text-ink/70 leading-relaxed">
+              A fast, mobile-first website with an interactive branch locator, Google Maps SEO across every neighborhood, and a direct Franchise Inquiry pipeline.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-line text-xs font-semibold text-ink/60">
+            Web Design • Maps SEO • Lead Capture
+          </div>
+        </div>
+
+        <div class="border border-line p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-ink/40 block mb-3">03</span>
+            <h3 class="font-display text-2xl uppercase text-ink mb-2">CONTENT &amp; LAUNCH PLAYBOOK</h3>
+            <p class="text-sm text-ink/70 leading-relaxed">
+              High-energy Reels capturing the 5 AM pour and late-night buzz, paired with a repeatable opening-day PR, influencer &amp; hyperlocal ad kit.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-line text-xs font-semibold text-ink/60">
+            Reels • Hyperlocal Ads • Launch Ops
+          </div>
+        </div>
+      </div>
+
+      <!-- RELEVANT TRACK RECORD -->
+      <div class="bg-surface border border-line p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber block mb-1">
+            RELEVANT F&amp;B / QSR EXPERIENCE
           </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-white/50">
-            5-DAY TURNAROUND
-          </span>
+          <p class="text-sm text-ink/80 leading-relaxed max-w-2xl">
+            We’ve helped scale QSR beverage brands including <strong class="text-ink">The ThickShake Factory</strong> (driving <strong class="text-ink">12 franchisee closures in 9 months</strong> with franchise decks &amp; launch collateral) and <strong class="text-ink">FreakShakeBro</strong> (complete brand identity, packaging, and multi-outlet rollout).
+          </p>
         </div>
-
-        <h2 class="font-display text-3xl sm:text-5xl uppercase text-white leading-none mb-4">
-          THE 5-DAY PROPOSAL PROTOCOL.
-        </h2>
-        <p class="text-sm sm:text-base text-white/75 max-w-2xl mb-8 leading-relaxed">
-          Before we put numbers or creative concepts on paper, we want 2 minutes of direct alignment from Majaz, Mujhtaba, and Mumtaz on store priorities and your franchising timeline.
-        </p>
-
-        <!-- 3-Step Cadence Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-          <div class="border border-white/15 rounded-xl p-5 bg-white/5">
-            <span class="block font-mono text-xs font-bold text-chaiAmber mb-2">STEP 01 // TODAY</span>
-            <h3 class="font-display text-xl uppercase text-white mb-1.5">
-              2-MIN FOUNDER ALIGNMENT BRIEF
-            </h3>
-            <p class="text-xs text-white/70 leading-relaxed">
-              Complete the interactive discovery survey covering your 4 active hubs, packaging priorities, and franchisor roadmap.
-            </p>
-          </div>
-
-          <div class="border border-white/15 rounded-xl p-5 bg-white/5">
-            <span class="block font-mono text-xs font-bold text-chaiAmber mb-2">STEP 02 // INSTANT UNLOCK</span>
-            <h3 class="font-display text-xl uppercase text-white mb-1.5">
-              MC CREDENTIALS &amp; CASE STUDY BRIEF
-            </h3>
-            <p class="text-xs text-white/70 leading-relaxed">
-              Immediately upon submission, unlock MC’s QSR franchise credentials one-pager and lock in your proposal presentation date.
-            </p>
-          </div>
-
-          <div class="border border-white/15 rounded-xl p-5 bg-white/5">
-            <span class="block font-mono text-xs font-bold text-chaiAmber mb-2">STEP 03 // DAY 5</span>
-            <h3 class="font-display text-xl uppercase text-white mb-1.5">
-              TAILORED PROPOSAL PRESENTED IN 5 DAYS
-            </h3>
-            <p class="text-xs text-white/70 leading-relaxed">
-              Our studio presents a custom roadmap, modular scope, and commercial structure built specifically for HCC’s next growth phase.
-            </p>
-          </div>
-        </div>
-
-        <!-- Primary & Secondary Survey CTAs -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2 no-print">
-          <a
-            href="HCC-Survey.html"
-            class="inline-flex items-center justify-center gap-3 bg-chaiAmber hover:bg-white text-white hover:text-obsidian font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] px-7 py-4 rounded-xl shadow-lg transition-all duration-200"
-          >
-            <span>START THE HCC × MC INTERACTIVE SURVEY</span>
-            <span aria-hidden="true" class="text-base leading-none">→</span>
-          </a>
-
-          <a
-            href="HCC-Survey.html#step-1"
-            class="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white text-white/85 hover:text-white text-xs font-semibold uppercase tracking-[0.14em] px-5 py-4 rounded-xl transition-colors duration-200"
-          >
-            <span>Jump Directly to Brief</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ==================== 6. FOOTER ==================== -->
-      <footer class="px-6 sm:px-12 py-6 bg-stoneBg border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-obsidian/65">
-        <div class="flex items-center gap-2.5 text-center sm:text-left">
-          <span class="font-semibold text-obsidian">MC</span>
-          <span>— Creative, Digital &amp; Operations Studio • Hyderabad •</span>
-          <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-obsidian transition-colors">
-            www.mcjoint.in
-          </a>
-        </div>
-
-        <!-- Grayscale-to-color hover credit treatment (strictly "MC", zero "MC JOINT" text) -->
         <a
           href="https://www.mcjoint.in"
           target="_blank"
           rel="noopener noreferrer"
-          class="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-white hover:border-obsidian transition-all duration-300"
+          class="shrink-0 text-xs font-bold uppercase tracking-widest text-ink hover:text-amber underline underline-offset-4"
         >
-          <img
-            src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-            alt="MC"
-            class="h-4 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-            onerror="this.style.display='none';"
-          />
-          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian/60 group-hover:text-obsidian transition-colors duration-300">
-            
-          </span>
+          View MC Portfolio ↗
         </a>
-      </footer>
+      </div>
+    </section>
 
-    </div>
+    <!-- SECTION 03: HOW WE START (5-DAY TIMELINE) -->
+    <section class="py-12">
+      <div class="bg-ink text-white p-8 sm:p-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
+          03 / NEXT STEPS
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl uppercase text-white leading-none mb-4">
+          2 MINUTES FROM YOU. A FULL PROPOSAL IN 5 DAYS.
+        </h2>
+        <p class="text-sm sm:text-base text-white/75 max-w-2xl mb-8 leading-relaxed">
+          Answer 7 quick multiple-choice questions on your current outlets and franchising plans. You’ll unlock our F&amp;B credentials immediately, and we’ll present a tailored proposal in 5 days.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-8 mb-8 border-b border-white/15 text-sm">
+          <div>
+            <span class="text-xs font-bold text-amber block mb-1">01. TODAY</span>
+            <p class="text-white/85">Fill out the 2-minute interactive discovery brief.</p>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-amber block mb-1">02. INSTANTLY</span>
+            <p class="text-white/85">Unlock MC’s QSR &amp; franchise case-study one-pager.</p>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-amber block mb-1">03. IN 5 DAYS</span>
+            <p class="text-white/85">Review a custom scope &amp; roadmap built for HCC.</p>
+          </div>
+        </div>
+
+        <a
+          href="HCC-Survey.html"
+          class="inline-flex items-center justify-center gap-3 bg-amber hover:bg-white text-white hover:text-ink font-semibold text-xs sm:text-sm uppercase tracking-widest px-8 py-4 transition-colors no-print"
+        >
+          <span>Start the HCC × MC Discovery Brief</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+
   </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-line bg-surface py-6 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink/60">
+      <div>
+        <strong class="text-ink">MC</strong> • Creative, Digital &amp; Operations Agency • Hyderabad •
+        <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-ink">www.mcjoint.in</a>
+      </div>
+
+      <a
+        href="https://www.mcjoint.in"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-2 px-3 py-1.5 border border-line bg-white hover:border-ink transition-colors"
+      >
+        <img
+          src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
+          alt="MC"
+          class="h-4 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
+          onerror="this.style.display='none';"
+        />
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/60 group-hover:text-ink transition-colors">
+          website built by MC
+        </span>
+      </a>
+    </div>
+  </footer>
 
 </body>
 </html>
