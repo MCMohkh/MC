@@ -2591,3 +2591,16 @@ html.pg-field-notes .cta .m-btn:hover{background:#fff;border-color:#fff;color:#0
 @media(prefers-reduced-motion:reduce){
   html.pg-field-notes h1.disp span b{animation:none}
 }
+
+/* ==========================================================================
+   Logo fixes (home partners strip, associates Dynevo x F45)
+   ========================================================================== */
+/* Home: partner logos that must show their original artwork (no white-silhouette filter) */
+html.mc26 .m-logos img.orig{filter:none;opacity:1}
+/* logos with dark artwork (Avanti Cinema, Tapeloop) sit on a light tile so they stay visible on the dark theme */
+html.mc26 .m-logos figure.lt{background:#F3F1EC;border-color:#F3F1EC}
+
+/* Associates: Dynevo x F45 lockup on a light tile (F45's navy mark is invisible on the dark card) */
+.pg-clients-associates .associate-icon-dual{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;height:56px;padding:0 14px;background:#fff;border-radius:6px;margin-bottom:1.25rem}
+.pg-clients-associates .associate-icon-dual img{height:34px;width:auto;max-width:none;background:none;border:0;border-radius:0}
+.pg-clients-associates .associate-icon-dual .logo-sep{flex:0 0 1px;width:1px;height:28px;background:#d4d4d8;font-size:0}
