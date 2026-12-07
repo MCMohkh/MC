@@ -1,1077 +1,499 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html class="pg-hcc mc26" lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCC × MC — Discovery Brief</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Anton', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            ink: '#0A0A0A',
-            paper: '#FFFFFF',
-            surface: '#F7F7F5',
-            line: '#E4E4E0',
-            amber: '#C86D2D',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F7F7F5;
-      color: #0A0A0A;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .font-display {
-      letter-spacing: 0.01em;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-step {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
-    @media print {
-      body { background: #FFFFFF !important; }
-      .no-print { display: none !important; }
-      .print-flat { box-shadow: none !important; border: none !important; }
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+<link href="/favicon.png" rel="apple-touch-icon" sizes="512x512"/>
+<title>HCC × MC | Discovery brief</title>
+<meta content="Seven questions for Hyderabad Chai Company. About two minutes." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="MC" name="author"/>
+<meta content="#040409" name="theme-color"/>
+<link as="font" crossorigin="" href="/fonts/anton.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/fonts/hanken-grotesk-var.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/style.css?v=20261207hcc" rel="stylesheet"/>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-ink selection:text-white">
+<body>
+<a class="m-skip" href="#main">Skip to content</a>
+<div aria-hidden="true" class="hcc-bar" id="bar"></div>
 
-  <!-- TOP BAR -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line no-print">
-    <div class="max-w-4xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="flex items-center gap-2.5">
-          <img
-            src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-            alt="MC"
-            class="h-7 w-auto object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
-          />
-          <span class="hidden items-center justify-center bg-ink text-white font-display text-lg px-2 py-0.5">MC</span>
-        </a>
-        <span class="text-ink/30 text-sm">/</span>
-        <div class="flex items-center gap-2">
-          <img
-            src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-            alt="HCC"
-            class="w-7 h-7 rounded-full object-cover border border-line"
-            onerror="this.style.display='none';"
-          />
-          <span class="font-display text-lg tracking-wide text-ink">HCC DISCOVERY BRIEF</span>
-        </div>
-      </div>
+<header>
+<div class="container">
+<div class="header-content">
+<div class="hcc-lock">
+<a aria-label="MC, home" class="logo" href="/"><img alt="MC" height="46" src="/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp" width="92"/></a>
+<span aria-hidden="true" class="hcc-x">×</span>
+<a aria-label="Back to the HCC brief" class="hcc-mark" href="index.html"><i aria-hidden="true">HCC</i><b>Discovery brief</b></a>
+</div>
+<div class="hcc-count" hidden="" id="count" aria-live="polite">01 <span>/ 07</span></div>
+<button class="hcc-link" hidden="" id="edit-btn" type="button">Edit answers</button>
+</div>
+</div>
+</header>
 
-      <!-- Progress Indicator -->
-      <div id="header-progress-badge" class="hidden items-center gap-3">
-        <span id="step-counter-text" class="text-xs font-bold uppercase tracking-wider text-ink/60">01 / 07</span>
-        <div class="w-20 sm:w-28 h-1.5 bg-line overflow-hidden">
-          <div id="header-progress-bar" class="h-full bg-amber transition-all duration-300" style="width: 14%;"></div>
-        </div>
-      </div>
+<main id="main">
 
-      <!-- Edit Answers on Finish -->
-      <button id="header-reset-btn" onclick="resetQuestionnaire()" class="hidden text-xs font-semibold uppercase tracking-wider text-ink/60 hover:text-ink underline underline-offset-4">
-        Edit Answers
-      </button>
-    </div>
-  </header>
+<!-- 1. INTRO -->
+<section id="intro-view"><div class="m-wrap">
+<span class="hcc-kick">Discovery brief · 7 questions · about 2 minutes</span>
+<h1 class="m-sm">Tell us where HCC goes next.</h1>
+<div class="m-lede">
+<p>Seven questions about your outlets and what you want next. <span>There are no wrong answers. We read every one before we write a word of the proposal.</span></p>
+</div>
 
-  <!-- MAIN CONTAINER -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+<div class="hcc-panel" style="margin-top:clamp(32px,5vw,64px)">
+<fieldset>
+<legend class="hcc-h3">Who is filling this in?</legend>
+<div class="hcc-who" id="who">
+<label class="hcc-opt is-radio"><input name="who" type="radio" value="Majaz Hussain"/><i class="hcc-mk"></i><div><b>Majaz Hussain</b><span class="d">Co-Founder</span></div></label>
+<label class="hcc-opt is-radio"><input name="who" type="radio" value="Mujhtaba Hussain"/><i class="hcc-mk"></i><div><b>Mujhtaba Hussain</b><span class="d">Leadership</span></div></label>
+<label class="hcc-opt is-radio"><input name="who" type="radio" value="Mumtaz Hussain"/><i class="hcc-mk"></i><div><b>Mumtaz Hussain</b><span class="d">Co-Founder</span></div></label>
+<label class="hcc-opt is-radio"><input name="who" type="radio" value="All three of us"/><i class="hcc-mk"></i><div><b>All three of us</b><span class="d">One joint answer</span></div></label>
+</div>
+</fieldset>
 
-    <!-- ==================== VIEW 1: INTRO SCREEN ==================== -->
-    <section id="intro-view" class="animate-step">
-      <div class="bg-paper border border-line p-6 sm:p-12">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-line">
-          <div class="flex items-center gap-3">
-            <img
-              src="https://instagram.fhyd2-2.fna.fbcdn.net/v/t51.82787-19/659589254_17868481743606306_410845206272540232_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GIaIUCci0gAbSns-AEj_i9GJnbMFbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy42NzIuQzMifQ%3D%3D&_nc_ohc=vFBliYDKhxEQ7kNvwEaqduJ&_nc_oc=Adr0TdN94vntmjPPithEZ5JZYiaZNMFvRJmqup21DXHQXQ1juATyc0TEObciBfhnUh0&_nc_zt=24&_nc_ht=instagram.fhyd2-2.fna&_nc_gid=bVFZ0UNBmpGbt3s9xiGlzA&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXw5h_dtiEWKd6NZ-6Ukq_CCq0d3eaByOuKePe4BITyRw&oe=6B1B8496"
-              alt="HCC"
-              class="w-12 h-12 rounded-full object-cover border border-line"
-              onerror="this.style.display='none';"
-            />
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-amber block">HYDERABAD CHAI COMPANY</span>
-              <span class="text-xs text-ink/55">hcccafe.com • 4 Hyderabad Outlets</span>
-            </div>
-          </div>
+<div class="hcc-field">
+<label for="contact">WhatsApp number or email <em>(optional)</em></label>
+<input autocomplete="off" id="contact" inputmode="text" placeholder="+91 98490 XXXXX or name@hcccafe.com" type="text"/>
+<p class="hcc-help">Only used to send you a copy of the summary.</p>
+</div>
 
-          <div class="flex items-center gap-2 text-xs text-ink/55">
-            <span>By</span>
-            <img
-              src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-              alt="MC"
-              class="h-6 w-auto object-contain"
-              onerror="this.style.display='none';"
-            />
-          </div>
-        </div>
+<div aria-hidden="true" class="hcc-trap"><label>Leave this empty<input autocomplete="off" id="bot" name="bot-field" tabindex="-1" type="text"/></label></div>
 
-        <h1 class="font-display text-4xl sm:text-6xl uppercase text-ink leading-[0.96] mb-4">
-          TELL US WHERE HCC IS HEADED NEXT.
-        </h1>
+<p class="hcc-err" hidden="" id="intro-err" role="alert">Choose who is filling this in to begin.</p>
+<div class="hcc-go"><button class="m-btn" id="start-btn" type="button">Start the brief →</button></div>
+</div>
+</div></section>
 
-        <p class="text-base sm:text-lg text-ink/75 leading-relaxed mb-8 max-w-2xl">
-          Hey <strong class="text-ink">Majaz, Mujhtaba &amp; Mumtaz</strong> — answer 7 quick questions on your existing branches and franchise plans. Immediately after submitting, you’ll unlock our <strong class="text-ink">F&amp;B / QSR Credentials One-Pager</strong>, and we’ll present your custom proposal in <strong class="text-amber">5 days</strong>.
-        </p>
+<!-- 2. QUESTIONS -->
+<section hidden="" id="quiz-view"><div class="m-wrap">
+<div class="hcc-panel hcc-q">
+<span class="hcc-kick" id="q-section">Your outlets</span>
+<fieldset aria-labelledby="q-title" id="q-fieldset">
+<h2 id="q-title" tabindex="-1">Question</h2>
+<p class="hcc-sub" id="q-sub"></p>
+<div class="hcc-opts" id="q-opts"></div>
+</fieldset>
+<div class="hcc-field" hidden="" id="notes-wrap">
+<label for="notes">Launch dates, franchise targets or anything specific <em>(optional)</em></label>
+<textarea id="notes" maxlength="1500" placeholder="For example: two more outlets in Gachibowli or Banjara Hills next quarter, or hcccafe.com ready for franchise enquiries." rows="4"></textarea>
+</div>
+<p class="hcc-err" hidden="" id="q-err" role="alert">Pick at least one option to continue.</p>
+<div class="hcc-nav">
+<button class="m-btn m-ghost" id="back-btn" type="button">← Back</button>
+<button class="m-btn" id="next-btn" type="button">Continue →</button>
+</div>
+</div>
+</div></section>
 
-        <!-- Responder Selection -->
-        <div class="bg-surface border border-line p-6 mb-8">
-          <label class="block text-xs font-bold uppercase tracking-widest text-ink mb-3">
-            Who is filling this brief? <span class="text-amber">*</span>
-          </label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5" id="responder-grid">
-            <button type="button" onclick="selectResponder('Majaz Hussain', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
-              <span class="block text-sm font-semibold text-ink">Majaz Hussain</span>
-              <span class="block text-[11px] text-ink/55 mt-0.5">Co-Founder</span>
-            </button>
-            <button type="button" onclick="selectResponder('Mujhtaba Hussain', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
-              <span class="block text-sm font-semibold text-ink">Mujhtaba Hussain</span>
-              <span class="block text-[11px] text-ink/55 mt-0.5">Leadership</span>
-            </button>
-            <button type="button" onclick="selectResponder('Mumtaz Hussain', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
-              <span class="block text-sm font-semibold text-ink">Mumtaz Hussain</span>
-              <span class="block text-[11px] text-ink/55 mt-0.5">Co-Founder</span>
-            </button>
-            <button type="button" onclick="selectResponder('Joint Founders', this)" class="responder-btn text-left p-3.5 border border-line bg-paper hover:border-ink transition">
-              <span class="block text-sm font-semibold text-ink">Joint Founders</span>
-              <span class="block text-[11px] text-ink/55 mt-0.5">Combined Input</span>
-            </button>
-          </div>
+<!-- 3. RESULT + ONE-PAGER -->
+<div hidden="" id="result-view">
 
-          <div>
-            <label for="contact-input" class="block text-xs font-semibold text-ink/75 mb-1.5">
-              Your WhatsApp or Email <span class="text-ink/45 font-normal">(Optional — to send you a copy of the deck)</span>
-            </label>
-            <input
-              type="text"
-              id="contact-input"
-              placeholder="e.g., +91 98490 XXXXX or majaz@hcccafe.com"
-              class="w-full bg-paper border border-line focus:border-ink px-4 py-3 text-sm text-ink placeholder-ink/35 outline-none transition"
-            />
-          </div>
-        </div>
+<section class="m-hero m-tight"><div class="m-wrap">
+<span class="hcc-kick">Brief logged</span>
+<div class="hcc-done">
+<div>
+<div class="hcc-status busy" id="status" role="status" aria-live="polite"><i></i><span id="status-text">Sending your answers…</span></div>
+<h1 class="m-sm" id="done-title">Thanks.</h1>
+<p class="hcc-lede" style="margin-top:24px">Your answers are with MC. We read every one before we write a word of the proposal, and we present it in five days.</p>
+</div>
+<div class="hcc-date"><small>Proposal walkthrough</small><b id="date-short">In 5 days</b><span id="date-long"></span></div>
+</div>
+<div class="hcc-fail" hidden="" id="fail-box">That did not go through automatically. Please send the summary on WhatsApp so we have it today, or email <a href="mailto:sonumohkh@gmail.com" style="border-bottom:2px solid #E10600">sonumohkh@gmail.com</a>.</div>
+<div class="hcc-go hcc-noprint">
+<button class="m-btn" id="wa-btn" type="button">Send the summary on WhatsApp</button>
+<button class="m-btn m-ghost" id="copy-btn" type="button">Copy summary</button>
+<button class="m-btn m-ghost" id="print-btn" type="button">Save as PDF</button>
+</div>
+</div></section>
 
-        <p id="intro-error" class="hidden text-xs font-semibold text-red-600 mb-4">
-          Please select who is filling out the brief before starting.
-        </p>
+<section style="padding-top:0"><div class="m-wrap">
+<div class="m-sh"><h2>What you told us.</h2><p>This is what goes into the proposal.</p></div>
+<dl class="hcc-ans" id="answers"></dl>
+</div></section>
 
-        <button
-          type="button"
-          onclick="startQuiz()"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-ink hover:bg-amber text-white font-semibold text-xs sm:text-sm uppercase tracking-widest px-8 py-4 transition-colors"
-        >
-          <span>Start 2-Minute Brief</span>
-          <span>→</span>
-        </button>
-      </div>
-    </section>
+<section style="padding-top:0"><div class="m-wrap">
+<div class="m-sh"><h2>What happens next.</h2></div>
+<div class="m-steps">
+<div><h3>Days 1 to 2 · Audit</h3><p>We look at hcccafe.com, the Google Business listing for each outlet, your packaging, and how other chai franchises present themselves.</p></div>
+<div><h3>Days 3 to 4 · Roadmap</h3><p>We shape the website blueprint, the packaging direction, the launch playbook and the scope options.</p></div>
+<div><h3>Day 5 · <span id="day5">Walkthrough</span></h3><p>Thirty minutes with <span id="reviewers">your team</span> on deliverables, timelines and commercials.</p></div>
+</div>
+</div></section>
 
-    <!-- ==================== VIEW 2: QUESTIONNAIRE STEPS ==================== -->
-    <section id="quiz-view" class="hidden">
-      <div class="bg-paper border border-line p-6 sm:p-10">
-        <div class="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-line">
-          <span id="step-section-tag" class="text-xs font-bold uppercase tracking-widest text-amber">
-            Section A • Existing Footprint
-          </span>
-          <span id="step-type-badge" class="text-xs font-semibold text-ink/55">
-            Multi-select
-          </span>
-        </div>
+<section class="m-belief"><div class="m-wrap">
+<div class="m-sh"><h2 style="color:#040409">Evidence, not claims.</h2><p style="color:#3E3E3E">The work that is most relevant to HCC. All of it is on mcjoint.in.</p></div>
+<ul class="m-res">
+<li><b>12</b><span>franchisees in 9 months at The ThickShake Factory, where our founder led business development in 2017</span></li>
+<li><b>112</b><span>designers at Design District Season 3, up from 60, with QR passes, a floor map and event-day operations</span></li>
+<li><b>1,500+</b><span>VIP registrations for Design District Season 3</span></li>
+</ul>
+<p class="m-note">The team also helped build FreakShakeBro.</p>
+<p class="hcc-noprint" style="margin-top:28px"><a class="m-more" href="/works.html">See the work</a></p>
+</div></section>
 
-        <h2 id="question-title" class="font-display text-3xl sm:text-4xl uppercase text-ink leading-tight mb-2">
-          Question Title
-        </h2>
-        <p id="question-subtitle" class="text-sm text-ink/65 mb-6">
-          Subtitle text
-        </p>
+</div>
 
-        <div id="options-container" class="space-y-3"></div>
+</main>
 
-        <!-- Step 7 Optional Notes -->
-        <div id="step7-notes-wrapper" class="hidden mt-6 pt-6 border-t border-line">
-          <label for="extra-notes-input" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
-            Upcoming Store Launch Dates, Franchise Targets, or Notes (Optional)
-          </label>
-          <textarea
-            id="extra-notes-input"
-            rows="3"
-            placeholder="e.g., Opening 2 more branches next quarter, want hcccafe.com ready for franchise leads, or specific expectations..."
-            class="w-full bg-surface border border-line focus:border-ink p-4 text-sm text-ink placeholder-ink/35 outline-none transition"
-          ></textarea>
-        </div>
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-section">
+<div class="footer-logo"><img alt="MC" height="90" loading="lazy" src="/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp" width="180"/></div>
+<p class="footer-desc">Masters of Ceremonies.<br/>Music · Talent · Cinema · Strategy · Events</p>
+</div>
+<div class="footer-section"><h4>Prepared for</h4><ul><li>Hyderabad Chai Company</li><li>hcccafe.com</li></ul></div>
+<div class="footer-section"><h4>Talk to us</h4><ul>
+<li><a href="https://wa.me/919014414114?text=Hi%20MC%2C%20this%20is%20about%20the%20HCC%20brief" rel="noopener" target="_blank">WhatsApp us</a></li>
+<li><a href="tel:+919014414114">+91 90144 14114</a></li>
+<li><a href="mailto:sonumohkh@gmail.com">sonumohkh@gmail.com</a></li>
+</ul></div>
+<div class="footer-section"><h4>MC</h4><ul><li><a href="/about.html">About</a></li><li><a href="/works.html">Works</a></li><li><a href="/">mcjoint.in</a></li></ul></div>
+</div>
+<div class="footer-bottom">
+<p>© <span id="year"></span> MC, Masters of Ceremonies. A private brief for HCC.</p>
+</div>
+</div>
+</footer>
 
-        <div id="step-error-msg" class="hidden mt-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
-          Please select at least one option to continue.
-        </div>
+<script src="/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
 
-        <div class="mt-8 pt-6 border-t border-line flex items-center justify-between gap-4">
-          <button
-            type="button"
-            id="prev-btn"
-            onclick="prevStep()"
-            class="px-5 py-3 border border-line text-xs font-bold uppercase tracking-wider text-ink/70 hover:text-ink hover:border-ink transition"
-          >
-            ← Back
-          </button>
+  /* ---------- config ---------- */
+  var WHATSAPP = '919014414114';
+  // Same Apps Script handler as js/forms.js (writes a row to the Sheet and sends the alerts).
+  var FORMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzgmoJlJhIgYfz2VwatAIx_Dvs1YLdIC6SQfWhl0UB6PPGng3VKsVWsmTuobRkJ2Sfk/exec';
+  // Backup route if the handler does not answer.
+  var FALLBACK_ENDPOINT = 'https://formsubmit.co/ajax/sonumohkh@gmail.com';
+  var DELIVERY_DAYS = 5;
 
-          <button
-            type="button"
-            id="next-btn"
-            onclick="nextStep()"
-            class="inline-flex items-center gap-2 bg-ink hover:bg-amber text-white text-xs font-bold uppercase tracking-widest px-7 py-3.5 transition-colors"
-          >
-            <span id="next-btn-text">Continue</span>
-            <span>→</span>
-          </button>
-        </div>
-      </div>
-    </section>
+  /* ---------- questions ---------- */
+  var STEPS = [
+    { id: 'outlets', label: 'Priority outlets', section: 'Your outlets', type: 'multi',
+      title: 'Which outlets need attention first?',
+      sub: 'Pick every outlet where you want more footfall, better signage or stronger local visibility.',
+      options: [
+        { t: 'Tolichowki', d: 'The original neighbourhood favourite and a high-volume tea stop, 5:00 AM to midnight.' },
+        { t: 'Mehdipatnam', d: 'The sit-down flagship, with the breakfast crowd: Poha, Malai Bun.' },
+        { t: 'Shivarampally / Attapur', d: 'A fast-growing corridor with early commuters and late-night crowds.' },
+        { t: 'Chaderghat / Malakpet', d: 'The eastern outlet and a group hangout.' },
+        { t: 'All of them equally', d: 'One brand and one marketing push across every outlet.', exclusive: true }
+      ] },
+    { id: 'bottleneck', label: '#1 daily bottleneck', section: 'Your outlets', type: 'single',
+      title: 'What slows the outlets down most today?',
+      sub: 'Pick the one thing that would move the needle fastest.',
+      options: [
+        { t: 'Quiet hours between the rushes', d: 'Filling the gap from mid-morning to early evening.' },
+        { t: 'Smaller bills than they could be', d: 'Getting Malai Bun, Maska Bun, Mumbai Poha and snacks into more chai orders.' },
+        { t: 'Being found online', d: 'More people finding you and ordering on Swiggy, Zomato and Google Maps.' },
+        { t: 'Every outlet feeling a little different', d: 'Making each branch look, feel and run like HCC.' }
+      ] },
+    { id: 'brand', label: 'Brand & packaging', section: 'Your brand', type: 'single',
+      title: 'How consistent does HCC look today?',
+      sub: 'Be candid. It tells us whether to keep things light or build a full system.',
+      options: [
+        { t: 'Keep the look, improve the content', d: 'We like our logo and identity. We need better reels, photography and visibility.' },
+        { t: 'Tidy up menus, cups and packaging', d: 'Clean, consistent templates across cups, snack boxes, menus and signage.' },
+        { t: 'A full brand and packaging overhaul', d: 'A new system for packaging, interiors and identity that can stand next to the national chains.' }
+      ] },
+    { id: 'expansion', label: '6 to 12 month goal', section: 'Where you are heading', type: 'single',
+      title: 'Where do you want to be in 6 to 12 months?',
+      sub: 'Your timeline decides what we build first.',
+      options: [
+        { t: 'Make the most of the four we have', d: 'Get the unit economics right before adding anything.' },
+        { t: 'Two or three more outlets of our own in Hyderabad', d: 'Grow the core footprint in busy corridors.' },
+        { t: 'A franchise model across Hyderabad and Telangana', d: 'Franchise partners, with one brand and launch support.' },
+        { t: 'A multi-city chai franchise', d: 'A brand built to be investor-ready and to travel.' }
+      ] },
+    { id: 'franchise', label: 'Franchise needs', section: 'Where you are heading', type: 'multi',
+      title: 'What is missing to bring franchise partners on board?',
+      sub: 'Pick everything you would want MC to build.',
+      options: [
+        { t: 'hcccafe.com as a flagship with a franchise enquiry form', d: 'A branch locator, a menu page and one clear way to enquire.' },
+        { t: 'A launch playbook for new outlets', d: 'Signage guidelines, an opening-day PR and creator plan, and hyperlocal ads.' },
+        { t: 'A franchise pitch deck and the numbers behind it', d: 'Daily cup volume, menu margins and the growth story, for partners and investors.' },
+        { t: 'Not thinking about franchising yet', d: 'Stay 100% on the existing outlets for now.', exclusive: true }
+      ] },
+    { id: 'role', label: 'Role for MC', section: 'Working with MC', type: 'single',
+      title: 'What role do you want MC to play?',
+      sub: 'Pick the setup that fits how your team works.',
+      options: [
+        { t: 'Digital and brand foundation', d: 'hcccafe.com, a Google Business listing for each outlet, and packaging and menu templates.' },
+        { t: 'Ongoing growth partner', d: 'Monthly reels, food photography, social media and hyperlocal footfall ads.' },
+        { t: 'Foundation, growth and franchise launches', d: 'Everything above, plus a launch plan for each new outlet or franchise partner.' }
+      ] },
+    { id: 'reviewers', label: 'Walkthrough team', section: 'The walkthrough', type: 'multi', notes: true,
+      title: 'Who joins the walkthrough, and what should we know?',
+      sub: 'Tick everyone who will review the proposal with us.',
+      options: [
+        { t: 'Majaz Hussain', d: 'Co-Founder' },
+        { t: 'Mujhtaba Hussain', d: 'Leadership' },
+        { t: 'Mumtaz Hussain', d: 'Co-Founder' }
+      ] }
+  ];
 
-    <!-- ==================== VIEW 3: FINISH & MC ONE-PAGER ==================== -->
-    <section id="result-view" class="hidden animate-step">
+  /* ---------- state ---------- */
+  var state = { who: '', contact: '', answers: {}, notes: '' };
+  STEPS.forEach(function (s) { state.answers[s.id] = []; });
+  state.answers.reviewers = ['Majaz Hussain', 'Mujhtaba Hussain', 'Mumtaz Hussain'];
+  var idx = 0, opened = Date.now(), sending = false, lastDelivery = 'busy';
 
-      <!-- CONFIRMATION & INSTANT NOTIFICATION BAR -->
-      <div class="bg-ink text-white p-6 sm:p-10 mb-8 print-flat">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-white/15">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">
-              ✓ BRIEF LOGGED — THANK YOU, <span id="confirm-responder-name">MAJAZ</span>
-            </span>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase text-white leading-none">
-              YOUR CUSTOM HCC PROPOSAL IS IN MOTION.
-            </h2>
-          </div>
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function show(node, on) { node.hidden = !on; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function join(a) { return a.join(', '); }
+  function deliveryDate() { var d = new Date(); d.setDate(d.getDate() + DELIVERY_DAYS); return d; }
+  function fmtShort(d) { return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
+  function fmtLong(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function firstName() { return state.who.indexOf('All') === 0 ? 'team' : state.who.split(' ')[0]; }
+  function scrollTop() { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
-          <div class="bg-amber text-white px-5 py-4 shrink-0">
-            <span class="block text-[10px] font-bold uppercase tracking-widest text-white/85">
-              PROPOSAL PRESENTATION DATE
-            </span>
-            <span id="target-date-display" class="font-display text-3xl tracking-wide block mt-0.5">
-              DEC 12, 2026
-            </span>
-            <span class="block text-xs text-white/90">In 5 Days</span>
-          </div>
-        </div>
+  function setView(name) {
+    show($('intro-view'), name === 'intro');
+    show($('quiz-view'), name === 'quiz');
+    show($('result-view'), name === 'result');
+    show($('count'), name === 'quiz');
+    show($('edit-btn'), name === 'result');
+    $('bar').style.width = name === 'quiz' ? Math.round(((idx + 1) / STEPS.length) * 100) + '%' : (name === 'result' ? '100%' : '0');
+  }
 
-        <div class="pt-6 flex flex-col gap-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-white/80">
-            <div class="space-y-1">
-              <p><strong class="text-white">Selected Scope:</strong> <span id="summary-focus-pill" class="text-amber font-semibold">Loading...</span></p>
-              <p><strong class="text-white">Walkthrough Team:</strong> <span id="summary-reviewers-pill">Majaz, Mujhtaba &amp; Mumtaz Hussain</span></p>
-            </div>
-            <span id="email-status-pill" class="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span id="email-status-text">Dispatching to sonumohkh@gmail.com...</span>
-            </span>
-          </div>
+  /* ---------- intro ---------- */
+  var whoLabels = document.querySelectorAll('#who .hcc-opt');
+  function syncWho() {
+    whoLabels.forEach(function (l) {
+      var inp = l.querySelector('input');
+      l.classList.toggle('on', inp.checked);
+      if (inp.checked) state.who = inp.value;
+    });
+    show($('intro-err'), false);
+  }
+  whoLabels.forEach(function (l) { l.querySelector('input').addEventListener('change', syncWho); });
 
-          <!-- Action Buttons: Direct WhatsApp + Direct Email + Copy + Print -->
-          <div class="flex flex-wrap items-center gap-3 no-print">
-            <button
-              type="button"
-              onclick="sendViaWhatsApp()"
-              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 text-xs font-bold uppercase tracking-wider transition"
-            >
-              <span>Send via WhatsApp</span>
-              <span>↗</span>
-            </button>
+  $('start-btn').addEventListener('click', function () {
+    if (!state.who) { show($('intro-err'), true); return; }
+    state.contact = $('contact').value.trim();
+    idx = 0;
+    renderStep();
+    setView('quiz');
+    scrollTop();
+    $('q-title').focus({ preventScroll: true });
+  });
 
-            <button
-              type="button"
-              onclick="sendViaEmailClient()"
-              class="inline-flex items-center gap-2 bg-amber hover:bg-amber/90 text-white px-5 py-3 text-xs font-bold uppercase tracking-wider transition"
-            >
-              <span>Send via Email</span>
-              <span>↗</span>
-            </button>
+  /* ---------- questions ---------- */
+  function renderStep() {
+    var s = STEPS[idx];
+    var multi = s.type === 'multi';
+    $('count').textContent = '';
+    $('count').appendChild(document.createTextNode(pad(idx + 1) + ' '));
+    $('count').appendChild(el('span', '', '/ ' + pad(STEPS.length)));
+    $('bar').style.width = Math.round(((idx + 1) / STEPS.length) * 100) + '%';
+    $('q-section').textContent = s.section + ' · ' + (multi ? 'Pick all that apply' : 'Pick one');
+    $('q-title').textContent = s.title;
+    $('q-sub').textContent = s.sub;
+    show($('q-err'), false);
+    show($('notes-wrap'), !!s.notes);
+    if (s.notes) $('notes').value = state.notes;
+    $('back-btn').textContent = idx === 0 ? '← Intro' : '← Back';
+    $('next-btn').textContent = idx === STEPS.length - 1 ? 'Send my brief →' : 'Continue →';
+    $('next-btn').disabled = false;
 
-            <button
-              type="button"
-              onclick="copyWhatsAppSummary()"
-              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
-            >
-              <span id="copy-wa-text">Copy Summary</span>
-            </button>
+    var box = $('q-opts');
+    box.textContent = '';
+    var chosen = state.answers[s.id];
+    s.options.forEach(function (o, i) {
+      var label = el('label', 'hcc-opt ' + (multi ? 'is-check' : 'is-radio'));
+      var inp = document.createElement('input');
+      inp.type = multi ? 'checkbox' : 'radio';
+      inp.name = s.id;
+      inp.value = o.t;
+      inp.checked = chosen.indexOf(o.t) > -1;
+      inp.addEventListener('change', function () { onPick(s, o, inp); });
+      var mk = el('i', 'hcc-mk');
+      var txt = document.createElement('div');
+      txt.appendChild(el('b', '', o.t));
+      if (o.d) txt.appendChild(el('span', 'd', o.d));
+      label.appendChild(inp); label.appendChild(mk); label.appendChild(txt);
+      label.classList.toggle('on', inp.checked);
+      box.appendChild(label);
+    });
+  }
 
-            <button
-              type="button"
-              onclick="window.print()"
-              class="inline-flex items-center gap-2 bg-white text-ink hover:bg-surface px-4 py-3 text-xs font-bold uppercase tracking-wider transition"
-            >
-              <span>Save / Print PDF</span>
-            </button>
-          </div>
-        </div>
-      </div>
+  function onPick(s, o, inp) {
+    var box = $('q-opts');
+    if (s.type === 'single') {
+      state.answers[s.id] = [o.t];
+    } else {
+      var cur = state.answers[s.id].filter(function (t) { return t !== o.t; });
+      if (inp.checked) {
+        if (o.exclusive) { cur = [o.t]; }
+        else { cur = cur.filter(function (t) { return !isExclusive(s, t); }); cur.push(o.t); }
+      }
+      state.answers[s.id] = cur;
+    }
+    box.querySelectorAll('input').forEach(function (i) {
+      i.checked = state.answers[s.id].indexOf(i.value) > -1;
+      i.parentNode.classList.toggle('on', i.checked);
+    });
+    show($('q-err'), false);
+  }
+  function isExclusive(s, t) {
+    return s.options.some(function (o) { return o.t === t && o.exclusive; });
+  }
 
-      <!-- ==================== MC AGENCY CREDENTIALS ONE-PAGER ==================== -->
-      <article class="bg-paper border border-line p-6 sm:p-12 print-flat">
+  $('back-btn').addEventListener('click', function () {
+    if (idx === 0) { setView('intro'); scrollTop(); return; }
+    if (STEPS[idx].notes) state.notes = $('notes').value.trim();
+    idx--; renderStep(); $('bar').style.width = Math.round(((idx + 1) / STEPS.length) * 100) + '%'; scrollTop(); $('q-title').focus({ preventScroll: true });
+  });
 
-        <!-- One-Pager Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-line">
-          <div class="flex items-center gap-4">
-            <img
-              src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-              alt="MC"
-              class="h-12 w-auto object-contain"
-              onerror="this.style.display='none';"
-            />
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-amber block mb-1">
-                AGENCY CREDENTIALS &amp; F&amp;B TRACK RECORD
-              </span>
-              <h1 class="font-display text-3xl sm:text-4xl uppercase text-ink leading-none">
-                MC × HYDERABAD CHAI COMPANY
-              </h1>
-            </div>
-          </div>
+  $('next-btn').addEventListener('click', function () {
+    var s = STEPS[idx];
+    if (!state.answers[s.id].length) { show($('q-err'), true); return; }
+    if (s.notes) state.notes = $('notes').value.trim();
+    if (idx === STEPS.length - 1) { finish(); return; }
+    idx++; renderStep(); scrollTop(); $('q-title').focus({ preventScroll: true });
+  });
 
-          <a href="https://www.mcjoint.in" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-widest text-ink hover:text-amber underline underline-offset-4">
-            www.mcjoint.in ↗
-          </a>
-        </div>
+  /* ---------- summary text ---------- */
+  function rows() {
+    var a = state.answers;
+    var r = [['Filled in by', state.who + (state.contact ? ' (' + state.contact + ')' : '')]];
+    STEPS.forEach(function (s) { r.push([s.label, join(a[s.id])]); });
+    if (state.notes) r.push(['Notes', state.notes]);
+    return r;
+  }
+  function summaryText() {
+    var lines = ['*HCC × MC: discovery brief*'];
+    rows().forEach(function (r) { lines.push('• *' + r[0] + ':* ' + r[1]); });
+    lines.push('', '*Proposal walkthrough:* ' + fmtLong(deliveryDate()) + ' (' + DELIVERY_DAYS + ' days)');
+    return lines.join('\n');
+  }
 
-        <!-- Intro Copy -->
-        <div class="py-8 border-b border-line">
-          <p class="text-base sm:text-lg text-ink/80 leading-relaxed">
-            <strong class="text-ink">MC</strong> is a Hyderabad-based creative, digital, and on-ground operations studio. We help high-velocity F&amp;B and retail brands turn strong local footfall into standardized, franchise-ready networks—combining brand architecture, high-converting web flagships, and turnkey store launches.
-          </p>
-        </div>
-
-        <!-- 01. F&B / QSR FRANCHISE CASE STUDIES -->
-        <div class="py-8 border-b border-line">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
-            01 / F&amp;B &amp; QSR FRANCHISE CASE STUDIES
-          </span>
-          <h3 class="font-display text-3xl uppercase text-ink mb-6">
-            PROVEN IN BEVERAGE &amp; QSR SCALING.
-          </h3>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <!-- The ThickShake Factory -->
-            <div class="bg-ink text-white p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="text-xs font-bold uppercase tracking-widest text-amber">QSR FRANCHISE GROWTH</span>
-                  <span class="bg-amber text-white text-[11px] font-bold px-2.5 py-0.5 uppercase">12 Units in 9 Mos</span>
-                </div>
-                <h4 class="font-display text-3xl uppercase text-white mb-3">
-                  THE THICKSHAKE FACTORY
-                </h4>
-                <p class="text-sm text-white/80 leading-relaxed mb-6">
-                  Partnered on brand positioning, franchise pitch collateral, and launch momentum—driving <strong class="text-white">record sales of 12 franchisees in just 9 months</strong> while building sharp QSR recall.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-white/15 grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <span class="font-display text-2xl text-amber block">12 FRANCHISEES</span>
-                  <span class="text-white/65">Closed in 9 months</span>
-                </div>
-                <div>
-                  <span class="font-display text-2xl text-amber block">QSR PLAYBOOK</span>
-                  <span class="text-white/65">Pitch deck &amp; launch kit</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- FreakShakeBro -->
-            <div class="bg-surface border border-line p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="text-xs font-bold uppercase tracking-widest text-amber">IDENTITY &amp; PACKAGING</span>
-                  <span class="bg-ink text-white text-[11px] font-bold px-2.5 py-0.5 uppercase">Multi-Outlet QSR</span>
-                </div>
-                <h4 class="font-display text-3xl uppercase text-ink mb-3">
-                  FREAKSHAKEBRO
-                </h4>
-                <p class="text-sm text-ink/75 leading-relaxed mb-6">
-                  Built the complete beverage &amp; dessert QSR visual identity from scratch—designing the <strong class="text-ink">logo system, takeaway cups &amp; packaging, store graphics, and high-frequency social content</strong> for multi-outlet expansion.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-line grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <span class="font-display text-2xl text-ink block">PACKAGING</span>
-                  <span class="text-ink/60">Cups, boxes &amp; store visuals</span>
-                </div>
-                <div>
-                  <span class="font-display text-2xl text-ink block">BRAND SYSTEM</span>
-                  <span class="text-ink/60">Built for fast replication</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-surface border border-line p-4 text-xs text-ink/75">
-            <strong class="text-ink uppercase tracking-wider">Additional Hyderabad Scale Execution:</strong>
-            Design District Hyderabad (hyperlocal outreach across 30+ West Hyderabad gated communities &amp; 1,500+ VIP registrations at HICC) • IIFA Utsavam • Tapeloop Records
-          </div>
-        </div>
-
-        <!-- 02. WHAT WE WILL DELIVER FOR HCC -->
-        <div class="py-8 border-b border-line">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
-            02 / EXECUTION SCOPE
-          </span>
-          <h3 class="font-display text-3xl uppercase text-ink mb-6">
-            WHAT WE WILL BUILD FOR HCC.
-          </h3>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="border border-line p-5">
-              <span class="text-xs font-bold text-amber block mb-2">01</span>
-              <h4 class="font-display text-xl uppercase text-ink mb-2">HCCCAFE.COM &amp; FRANCHISE FUNNEL</h4>
-              <p class="text-xs text-ink/70 leading-relaxed">
-                Upgrade <strong class="text-ink">hcccafe.com</strong> into a conversion flagship with a live Store Locator (Tolichowki, Mehdipatnam, Attapur, Chaderghat), local Google SEO, and a Franchise Inquiry funnel.
-              </p>
-            </div>
-
-            <div class="border border-line p-5">
-              <span class="text-xs font-bold text-amber block mb-2">02</span>
-              <h4 class="font-display text-xl uppercase text-ink mb-2">PACKAGING &amp; STORE STANDARDIZATION</h4>
-              <p class="text-xs text-ink/70 leading-relaxed">
-                Cohesive takeaway cups, Malai Bun &amp; Poha boxes, menu boards, and storefront guidelines so every franchise outlet matches your flagship standard.
-              </p>
-            </div>
-
-            <div class="border border-line p-5">
-              <span class="text-xs font-bold text-amber block mb-2">03</span>
-              <h4 class="font-display text-xl uppercase text-ink mb-2">“FRANCHISE-IN-A-BOX” LAUNCH KIT</h4>
-              <p class="text-xs text-ink/70 leading-relaxed">
-                Sensory morning-to-midnight Reels, Swiggy/Zomato visuals, and a repeatable opening-day PR, influencer &amp; hyperlocal ad playbook for every new store.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03. NEXT 5 DAYS ROADMAP -->
-        <div class="py-8 border-b border-line">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-2">
-            03 / 5-DAY TIMELINE
-          </span>
-          <h3 class="font-display text-3xl uppercase text-ink mb-6">
-            HOW WE PREPARE YOUR PROPOSAL.
-          </h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="border border-line p-5">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber block mb-1">DAYS 1 – 2</span>
-              <h4 class="font-bold text-sm text-ink mb-1">Audit &amp; QSR Benchmarking</h4>
-              <p class="text-xs text-ink/70 leading-relaxed">
-                Reviewing <strong class="text-ink">hcccafe.com</strong>, Google Business listings across all 4 branches, packaging touchpoints, and competing QSR chai franchises.
-              </p>
-            </div>
-
-            <div class="border border-line p-5">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber block mb-1">DAYS 3 – 4</span>
-              <h4 class="font-bold text-sm text-ink mb-1">Roadmap &amp; Modular Scope</h4>
-              <p class="text-xs text-ink/70 leading-relaxed">
-                Structuring the <strong class="text-ink">hcccafe.com</strong> architecture, packaging refresh direction, franchise rollout kit, and commercial options.
-              </p>
-            </div>
-
-            <div class="border-2 border-ink bg-surface p-5">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber block mb-1">
-                DAY 5 • <span id="roadmap-day5-date">DEC 12</span>
-              </span>
-              <h4 class="font-bold text-sm text-ink mb-1">Live Proposal Walkthrough</h4>
-              <p class="text-xs text-ink/75 leading-relaxed">
-                30-minute walkthrough with <strong class="text-ink">Majaz, Mujhtaba &amp; Mumtaz</strong> covering deliverables, timelines, and pricing.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04. RECORDED BRIEF ANSWERS -->
-        <div class="py-8 border-b border-line">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber block mb-1">04 / YOUR SUBMISSION</span>
-              <h3 class="font-display text-2xl uppercase text-ink">RECORDED BRIEF ANSWERS</h3>
-            </div>
-            <button
-              type="button"
-              onclick="toggleBriefDrawer()"
-              class="no-print text-xs font-bold uppercase tracking-wider text-ink/60 hover:text-ink underline underline-offset-4"
-            >
-              <span id="toggle-drawer-label">Hide Answers</span>
-            </button>
-          </div>
-          <div id="submitted-answers-list" class="space-y-2 text-xs"></div>
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink/60">
-          <div>
-            Prepared for <strong class="text-ink">Hyderabad Chai Company (hcccafe.com)</strong> • Proposal due <strong id="footer-target-date" class="text-ink">December 12, 2026</strong>.
-          </div>
-
-          <a
-            href="https://www.mcjoint.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group inline-flex items-center gap-2 px-3 py-1.5 border border-line bg-surface hover:border-ink transition-colors"
-          >
-            <img
-              src="https://mcjoint.in/images/mc/mc-joint-logo-5-mc-joint-block-logo.webp"
-              alt="MC"
-              class="h-4 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all"
-              onerror="this.style.display='none';"
-            />
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-ink/60 group-hover:text-ink transition-colors">
-              website built by MC
-            </span>
-          </a>
-        </footer>
-      </article>
-    </section>
-
-  </main>
-
-  <!-- Hidden iframe fallback for FormSubmit so POST works even if fetch/CORS is blocked -->
-  <iframe name="hidden_submit_frame" id="hidden_submit_frame" style="display:none;"></iframe>
-  <form id="fallback-post-form" action="https://formsubmit.co/sonumohkh@gmail.com" method="POST" target="hidden_submit_frame" style="display:none;">
-    <input type="hidden" name="_subject" id="fb-subject" />
-    <input type="hidden" name="_captcha" value="false" />
-    <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="Submitted_By" id="fb-responder" />
-    <input type="hidden" name="Contact_Details" id="fb-contact" />
-    <input type="hidden" name="Priority_Outlets" id="fb-outlets" />
-    <input type="hidden" name="Top_Bottleneck" id="fb-bottleneck" />
-    <input type="hidden" name="Brand_and_Packaging" id="fb-brand" />
-    <input type="hidden" name="Expansion_Target" id="fb-expansion" />
-    <input type="hidden" name="Franchise_Needs" id="fb-franchise" />
-    <input type="hidden" name="MC_Role" id="fb-role" />
-    <input type="hidden" name="Walkthrough_Reviewers" id="fb-reviewers" />
-    <input type="hidden" name="Additional_Notes" id="fb-notes" />
-    <input type="hidden" name="Proposal_Target_Date" id="fb-date" />
-  </form>
-
-  <!-- Toast -->
-  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-5 py-3 text-xs font-semibold uppercase tracking-wider opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
-    <span id="toast-message">Copied!</span>
-  </div>
-
-  <script>
-    // ==================== DIRECT ROUTING CONFIG ====================
-    const SONU_EMAIL = 'sonumohkh@gmail.com';
-    const SUBMISSION_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${SONU_EMAIL}`;
-    const SONU_WHATSAPP_NUMBER = '919014414114';
-
-    // ==================== QUESTIONNAIRE DATA ====================
-    const quizSteps = [
-      {
-        id: 'outlets',
-        section: 'Section A • Existing Footprint',
-        type: 'multi',
-        title: 'Which existing HCC outlets need immediate marketing or branding attention?',
-        subtitle: 'Select all branches where you want stronger footfall, signage, or local visibility.',
-        options: [
-          { label: 'Tolichowki', desc: 'Original neighborhood favorite & high-volume 5:00 AM – 12:00 AM tea stop' },
-          { label: 'Mehdipatnam', desc: 'Flagship branch with dedicated seating & breakfast crowd (Poha, Malai Bun)' },
-          { label: 'Shivarampally / Attapur', desc: 'High-growth corridor hub serving early commuters & late-night crowds' },
-          { label: 'Chaderghat / Malakpet', desc: 'Eastern corridor outlet & group hangout spot' },
-          { label: 'All locations equally', desc: 'Unified brand & marketing rollout across every HCC store' },
-        ],
-      },
-      {
-        id: 'bottleneck',
-        section: 'Section A • Store-Level Growth',
-        type: 'single',
-        title: 'What is the #1 daily bottleneck at your current stores right now?',
-        subtitle: 'Pick the single biggest lever that would move the needle fastest.',
-        options: [
-          { label: 'Driving higher non-peak footfall', desc: 'Filling the mid-morning to early-evening window between rushes' },
-          { label: 'Boosting average order value (AOV)', desc: 'Pairing regular chai orders with Malai Bun, Maska Bun, Mumbai Poha & snacks' },
-          { label: 'Increasing Swiggy, Zomato & Google Maps discovery', desc: 'Higher online ordering conversion & local search visibility' },
-          { label: 'Standardizing look, feel & customer experience', desc: 'Making every branch feel cohesive, clean, and unmistakably HCC' },
-        ],
-      },
-      {
-        id: 'brandConsistency',
-        section: 'Section A • Brand & Packaging',
-        type: 'single',
-        title: 'How would you describe HCC’s current brand & packaging consistency?',
-        subtitle: 'This tells us whether to keep things light or build a full QSR design system.',
-        options: [
-          { label: 'Keep current vibe & upgrade content', desc: 'We love our logo & identity—just need better Reels, photography & visibility' },
-          { label: 'Unify menus, cups & takeaway packaging', desc: 'Cleaner, standardized templates across cups, snack boxes, menus & signage' },
-          { label: 'Full QSR-grade visual & packaging overhaul', desc: 'Elevate packaging, interiors & brand system to compete with top national chains' },
-        ],
-      },
-      {
-        id: 'expansionTarget',
-        section: 'Section B • Scaling & Franchisor Vision',
-        type: 'single',
-        title: 'What is your expansion target over the next 6 to 12 months?',
-        subtitle: 'Your growth timeline shapes how we structure both digital and launch assets.',
-        options: [
-          { label: 'Consolidate & maximize profits at current 4 stores', desc: 'Focus on store-level unit economics before adding new locations' },
-          { label: 'Open 2–3 more company-owned outlets in Hyderabad', desc: 'Expand the core footprint in high-density Hyderabad corridors' },
-          { label: 'Launch a structured Franchise Model across Hyderabad / Telangana', desc: 'Onboard franchise partners with standardized branding & launch support' },
-          { label: 'Scale into a multi-city QSR / beverage franchise', desc: 'Build an investor-ready FMCG/QSR brand built for rapid regional expansion' },
-        ],
-      },
-      {
-        id: 'franchiseNeeds',
-        section: 'Section B • Franchisor Readiness',
-        type: 'multi',
-        title: 'What is missing right now to attract & onboard franchisees?',
-        subtitle: 'Select all building blocks you want MC to build for HCC.',
-        options: [
-          { label: 'Upgrade hcccafe.com into a Flagship + Franchise Funnel', desc: 'Turn hcccafe.com into a live Store Locator, Menu showcase & Franchise Inquiry engine' },
-          { label: '“Franchise-in-a-Box” Launch Playbook', desc: 'Store signage guidelines, opening-day PR/influencer kit & hyperlocal launch ads' },
-          { label: 'Franchise Pitch Deck & Unit-Economics Story', desc: 'Presenting HCC’s daily cup volume, menu margins & growth vision to investors' },
-          { label: 'Not focusing on franchising just yet', desc: 'Keep our focus 100% on existing outlets for now' },
-        ],
-      },
-      {
-        id: 'agencyRole',
-        section: 'Section C • Partnership Scope',
-        type: 'single',
-        title: 'What role do you want MC to play for HCC?',
-        subtitle: 'Choose the engagement structure that best fits how your team works.',
-        options: [
-          { label: 'Digital & Brand Foundation', desc: 'Upgrade hcccafe.com + Google Business SEO across branches + Packaging/Menu templates' },
-          { label: 'Ongoing Growth Retainer', desc: 'Monthly Reels, food photography, social media management & hyperlocal footfall ads' },
-          { label: 'Full-Stack Expansion & Franchising Partner', desc: 'Foundation + ongoing monthly content + turnkey franchise & new-store launches' },
-        ],
-      },
-      {
-        id: 'reviewers',
-        section: 'Section C • Final Alignment',
-        type: 'multi',
-        title: 'Who will join the 5-day proposal walkthrough, and any key notes?',
-        subtitle: 'Select everyone who will review the proposal with us.',
-        options: [
-          { label: 'Majaz Hussain', desc: 'Co-Founder' },
-          { label: 'Mujhtaba Hussain', desc: 'Leadership' },
-          { label: 'Mumtaz Hussain', desc: 'Co-Founder' },
-        ],
-      },
-    ];
-
-    // ==================== STATE ====================
-    let currentStepIndex = 0;
-    const state = {
-      responder: '',
-      contact: '',
-      answers: {
-        outlets: [],
-        bottleneck: [],
-        brandConsistency: [],
-        expansionTarget: [],
-        franchiseNeeds: [],
-        agencyRole: [],
-        reviewers: ['Majaz Hussain', 'Mujhtaba Hussain', 'Mumtaz Hussain'],
-      },
-      extraNotes: '',
+  /* ---------- delivery ---------- */
+  function payload() {
+    var a = state.answers;
+    return {
+      form: 'hcc-survey',
+      page: location.href,
+      elapsed_ms: String(Date.now() - opened),
+      responder: state.who,
+      contact: state.contact || 'Not provided',
+      outlets: join(a.outlets),
+      bottleneck: join(a.bottleneck),
+      brand: join(a.brand),
+      expansion: join(a.expansion),
+      franchise_needs: join(a.franchise),
+      mc_role: join(a.role),
+      reviewers: join(a.reviewers),
+      notes: state.notes || 'None',
+      proposal_date: fmtLong(deliveryDate())
     };
+  }
+  function toParams(obj) {
+    var p = new URLSearchParams();
+    Object.keys(obj).forEach(function (k) { p.append(k, obj[k]); });
+    return p;
+  }
 
-    // ==================== DATE HELPERS ====================
-    function getTargetProposalDate() {
-      const target = new Date();
-      target.setDate(target.getDate() + 5);
-      return target.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  function deliver() {
+    var data = payload();
+    try { localStorage.setItem('hcc_mc_discovery_brief', JSON.stringify(data)); } catch (e) {}
+    if (location.protocol === 'file:') return Promise.resolve('local');
+    if ($('bot').value) return Promise.resolve('sent'); // honeypot: pretend, send nothing
+
+    function viaHandler() {
+      return fetch(FORMS_ENDPOINT, { method: 'POST', body: toParams(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) return 'sent'; throw new Error('handler'); });
     }
-    function getTargetProposalDateShortMonthDay() {
-      const target = new Date();
-      target.setDate(target.getDate() + 5);
-      return target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
-    function getTargetProposalDateLong() {
-      const target = new Date();
-      target.setDate(target.getDate() + 5);
-      return target.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-    }
-
-    // ==================== INTRO HANDLERS ====================
-    function selectResponder(name, btnEl) {
-      state.responder = name;
-      document.getElementById('intro-error').classList.add('hidden');
-      document.querySelectorAll('.responder-btn').forEach((btn) => {
-        btn.classList.remove('border-ink', 'bg-ink', 'text-white');
-        btn.classList.add('border-line', 'bg-paper');
-        btn.querySelectorAll('span')[0].classList.remove('text-white');
-        btn.querySelectorAll('span')[0].classList.add('text-ink');
-        btn.querySelectorAll('span')[1].classList.remove('text-white/70');
-        btn.querySelectorAll('span')[1].classList.add('text-ink/55');
-      });
-
-      btnEl.classList.remove('border-line', 'bg-paper');
-      btnEl.classList.add('border-ink', 'bg-ink');
-      btnEl.querySelectorAll('span')[0].classList.remove('text-ink');
-      btnEl.querySelectorAll('span')[0].classList.add('text-white');
-      btnEl.querySelectorAll('span')[1].classList.remove('text-ink/55');
-      btnEl.querySelectorAll('span')[1].classList.add('text-white/70');
-    }
-
-    function startQuiz() {
-      if (!state.responder) {
-        document.getElementById('intro-error').classList.remove('hidden');
-        return;
-      }
-      state.contact = document.getElementById('contact-input').value.trim();
-
-      document.getElementById('intro-view').classList.add('hidden');
-      document.getElementById('quiz-view').classList.remove('hidden');
-
-      const badge = document.getElementById('header-progress-badge');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
-
-      currentStepIndex = 0;
-      renderStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ==================== STEP NAVIGATION ====================
-    function renderStep() {
-      const step = quizSteps[currentStepIndex];
-      const total = quizSteps.length;
-
-      document.getElementById('step-counter-text').textContent = `0${currentStepIndex + 1} / 0${total}`;
-      const pct = Math.round(((currentStepIndex + 1) / total) * 100);
-      document.getElementById('header-progress-bar').style.width = `${pct}%`;
-
-      document.getElementById('step-section-tag').textContent = step.section;
-      document.getElementById('step-type-badge').textContent =
-        step.type === 'multi' ? 'Multi-select • Pick all that apply' : 'Single-select • Pick one';
-      document.getElementById('question-title').textContent = step.title;
-      document.getElementById('question-subtitle').textContent = step.subtitle;
-      document.getElementById('step-error-msg').classList.add('hidden');
-
-      const notesWrapper = document.getElementById('step7-notes-wrapper');
-      if (step.id === 'reviewers') {
-        notesWrapper.classList.remove('hidden');
-        document.getElementById('extra-notes-input').value = state.extraNotes;
-      } else {
-        notesWrapper.classList.add('hidden');
-      }
-
-      const container = document.getElementById('options-container');
-      container.innerHTML = '';
-      const selectedValues = state.answers[step.id] || [];
-
-      step.options.forEach((opt) => {
-        const isSelected = selectedValues.includes(opt.label);
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.onclick = () => toggleOption(step.id, step.type, opt.label);
-
-        card.className = `w-full text-left p-4 sm:p-5 border transition-all flex items-start gap-4 ${
-          isSelected
-            ? 'border-ink bg-surface'
-            : 'border-line bg-paper hover:border-ink/40'
-        }`;
-
-        const indicator =
-          step.type === 'multi'
-            ? `<div class="w-5 h-5 mt-0.5 border flex items-center justify-center shrink-0 ${
-                isSelected ? 'bg-ink border-ink text-white' : 'border-ink/30 bg-paper'
-              }">
-                ${isSelected ? '<span class="text-xs font-bold">✓</span>' : ''}
-              </div>`
-            : `<div class="w-5 h-5 mt-0.5 rounded-full border flex items-center justify-center shrink-0 ${
-                isSelected ? 'border-ink bg-paper' : 'border-ink/30 bg-paper'
-              }">
-                ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-ink"></div>' : ''}
-              </div>`;
-
-        card.innerHTML = `
-          ${indicator}
-          <div class="flex-1">
-            <div class="font-semibold text-sm sm:text-base text-ink leading-snug">${opt.label}</div>
-            ${opt.desc ? `<div class="text-xs text-ink/60 mt-1 leading-relaxed">${opt.desc}</div>` : ''}
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
-
-      const nextBtnText = document.getElementById('next-btn-text');
-      nextBtnText.textContent = currentStepIndex === total - 1 ? 'Submit & Unlock Credentials' : 'Continue';
-
-      const quizCard = document.querySelector('#quiz-view > div');
-      quizCard.classList.remove('animate-step');
-      void quizCard.offsetWidth;
-      quizCard.classList.add('animate-step');
-    }
-
-    function toggleOption(stepId, type, label) {
-      let current = state.answers[stepId] || [];
-      if (type === 'single') {
-        state.answers[stepId] = [label];
-      } else {
-        if (label === 'All locations equally' || label === 'Not focusing on franchising just yet') {
-          state.answers[stepId] = current.includes(label) ? [] : [label];
-        } else {
-          current = current.filter(
-            (item) => item !== 'All locations equally' && item !== 'Not focusing on franchising just yet'
-          );
-          state.answers[stepId] = current.includes(label)
-            ? current.filter((item) => item !== label)
-            : [...current, label];
-        }
-      }
-      renderStep();
-    }
-
-    function prevStep() {
-      if (currentStepIndex === 0) {
-        document.getElementById('quiz-view').classList.add('hidden');
-        document.getElementById('header-progress-badge').classList.add('hidden');
-        document.getElementById('header-progress-badge').classList.remove('flex');
-        document.getElementById('intro-view').classList.remove('hidden');
-        return;
-      }
-      currentStepIndex--;
-      renderStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function nextStep() {
-      const step = quizSteps[currentStepIndex];
-      const selected = state.answers[step.id] || [];
-      if (selected.length === 0) {
-        document.getElementById('step-error-msg').classList.remove('hidden');
-        return;
-      }
-      if (step.id === 'reviewers') {
-        state.extraNotes = document.getElementById('extra-notes-input').value.trim();
-        completeQuestionnaire();
-        return;
-      }
-      currentStepIndex++;
-      renderStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ==================== EMAIL + WHATSAPP DISPATCH ====================
-    function buildFormattedSummaryText() {
-      const longDate = getTargetProposalDateLong();
-      return [
-        `*HCC × MC — Discovery Brief Summary*`,
-        `• *Submitted By:* ${state.responder}${state.contact ? ` (${state.contact})` : ''}`,
-        `• *Priority Outlets:* ${state.answers.outlets.join(', ')}`,
-        `• *#1 Bottleneck:* ${state.answers.bottleneck.join(', ')}`,
-        `• *Brand & Packaging:* ${state.answers.brandConsistency.join(', ')}`,
-        `• *6–12 Mo Target:* ${state.answers.expansionTarget.join(', ')}`,
-        `• *Franchise Needs:* ${state.answers.franchiseNeeds.join(', ')}`,
-        `• *MC Scope:* ${state.answers.agencyRole.join(', ')}`,
-        `• *Reviewers:* ${state.answers.reviewers.join(', ')}`,
-        state.extraNotes ? `• *Notes:* ${state.extraNotes}` : null,
-        `
-*Proposal Presentation Target:* ${longDate} (5 Days)`,
-      ].filter(Boolean).join('
-');
-    }
-
-    async function dispatchSubmissionToSonu() {
-      const longDate = getTargetProposalDateLong();
-      const statusTextEl = document.getElementById('email-status-text');
-
-      const payload = {
-        _subject: `HCC × MC Brief — ${state.responder}`,
-        _captcha: 'false',
-        _template: 'table',
-        _url: window.location.href,
-        Submitted_By: state.responder,
-        Contact_Details: state.contact || 'Not provided',
-        Priority_Outlets: state.answers.outlets.join(', '),
-        Top_Bottleneck: state.answers.bottleneck.join(', '),
-        Brand_and_Packaging: state.answers.brandConsistency.join(', '),
-        Expansion_Target: state.answers.expansionTarget.join(', '),
-        Franchise_Needs: state.answers.franchiseNeeds.join(', '),
-        MC_Role: state.answers.agencyRole.join(', '),
-        Walkthrough_Reviewers: state.answers.reviewers.join(', '),
-        Additional_Notes: state.extraNotes || 'None',
-        Proposal_Target_Date: longDate,
+    function viaBackup() {
+      var b = {
+        _subject: 'HCC × MC brief: ' + state.who, _captcha: 'false', _template: 'table', _url: location.href,
+        Submitted_By: data.responder, Contact: data.contact, Priority_Outlets: data.outlets,
+        Top_Bottleneck: data.bottleneck, Brand_and_Packaging: data.brand, Six_to_12_Month_Goal: data.expansion,
+        Franchise_Needs: data.franchise_needs, MC_Role: data.mc_role, Walkthrough_Team: data.reviewers,
+        Notes: data.notes, Proposal_Date: data.proposal_date
       };
-
-      try {
-        localStorage.setItem('hcc_mc_discovery_brief', JSON.stringify(payload));
-      } catch (e) {}
-
-      // Note: FormSubmit requires an HTTP/HTTPS web server (Netlify, GitHub Pages, localhost) — it blocks file:// URLs.
-      if (window.location.protocol === 'file:') {
-        if (statusTextEl) statusTextEl.textContent = `Local file mode — use Email or WhatsApp button below`;
-        return;
-      }
-
-      try {
-        const res = await fetch(SUBMISSION_AJAX_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (res.ok && (data.success === 'true' || data.success === true)) {
-          if (statusTextEl) statusTextEl.textContent = `Delivered to ${SONU_EMAIL}`;
-          return;
-        } else if (data && data.message) {
-          if (statusTextEl) statusTextEl.textContent = `Check ${SONU_EMAIL} (Spam/Inbox) to activate form`;
-          return;
-        }
-      } catch (err) {
-        // Fallback to hidden iframe form POST
-      }
-
-      try {
-        document.getElementById('fb-subject').value = payload._subject;
-        document.getElementById('fb-responder').value = payload.Submitted_By;
-        document.getElementById('fb-contact').value = payload.Contact_Details;
-        document.getElementById('fb-outlets').value = payload.Priority_Outlets;
-        document.getElementById('fb-bottleneck').value = payload.Top_Bottleneck;
-        document.getElementById('fb-brand').value = payload.Brand_and_Packaging;
-        document.getElementById('fb-expansion').value = payload.Expansion_Target;
-        document.getElementById('fb-franchise').value = payload.Franchise_Needs;
-        document.getElementById('fb-role').value = payload.MC_Role;
-        document.getElementById('fb-reviewers').value = payload.Walkthrough_Reviewers;
-        document.getElementById('fb-notes').value = payload.Additional_Notes;
-        document.getElementById('fb-date').value = payload.Proposal_Target_Date;
-        document.getElementById('fallback-post-form').submit();
-        if (statusTextEl) statusTextEl.textContent = `Sent to ${SONU_EMAIL} (check Spam if first time)`;
-      } catch (e) {
-        if (statusTextEl) statusTextEl.textContent = `Use Email or WhatsApp button below`;
-      }
+      return fetch(FALLBACK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && (j.success === true || j.success === 'true')) return 'sent'; throw new Error('backup'); });
     }
+    return viaHandler().catch(viaBackup).catch(function () { return 'failed'; });
+  }
 
-    function sendViaEmailClient() {
-      const subject = encodeURIComponent(`HCC × MC Discovery Brief — ${state.responder}`);
-      const body = encodeURIComponent(buildFormattedSummaryText().replace(/\*/g, ''));
-      window.location.href = `mailto:${SONU_EMAIL}?subject=${subject}&body=${body}`;
+  function setStatus(kind) {
+    lastDelivery = kind;
+    var box = $('status'), txt = $('status-text');
+    box.className = 'hcc-status ' + (kind === 'sent' ? 'ok' : kind === 'busy' ? 'busy' : 'bad');
+    txt.textContent = kind === 'sent' ? 'Delivered to MC'
+      : kind === 'busy' ? 'Sending your answers…'
+      : kind === 'local' ? 'Preview mode: nothing was sent'
+      : 'Not delivered yet';
+    show($('fail-box'), kind === 'failed' || kind === 'local');
+  }
+
+  /* ---------- result ---------- */
+  function finish() {
+    if (sending) return;
+    sending = true;
+    $('next-btn').disabled = true;
+    var d = deliveryDate();
+    $('done-title').textContent = 'Thanks, ' + firstName() + '.';
+    $('date-short').textContent = fmtShort(d);
+    $('date-long').textContent = fmtLong(d) + ' · ' + DELIVERY_DAYS + ' days from today';
+    $('day5').textContent = fmtShort(d);
+    $('reviewers').textContent = join(state.answers.reviewers);
+
+    var dl = $('answers');
+    dl.textContent = '';
+    rows().forEach(function (r) {
+      var row = el('div');
+      row.appendChild(el('dt', '', r[0]));
+      row.appendChild(el('dd', '', r[1]));
+      dl.appendChild(row);
+    });
+
+    setStatus('busy');
+    setView('result');
+    scrollTop();
+    deliver().then(function (res) { sending = false; setStatus(res); });
+  }
+
+  $('edit-btn').addEventListener('click', function () {
+    idx = 0; renderStep(); setView('quiz'); scrollTop(); $('q-title').focus({ preventScroll: true });
+  });
+
+  $('wa-btn').addEventListener('click', function () {
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(summaryText()), '_blank', 'noopener,noreferrer');
+  });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+  $('copy-btn').addEventListener('click', function () {
+    var btn = this, txt = summaryText(), old = btn.textContent;
+    function flash(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = old; }, 2200); }
+    function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); flash(ok ? 'Copied' : 'Copy failed');
     }
-
-    function completeQuestionnaire() {
-      dispatchSubmissionToSonu();
-
-      document.getElementById('quiz-view').classList.add('hidden');
-      document.getElementById('header-progress-badge').classList.add('hidden');
-      document.getElementById('header-progress-badge').classList.remove('flex');
-      document.getElementById('header-reset-btn').classList.remove('hidden');
-
-      const shortDate = getTargetProposalDate().toUpperCase();
-      const monthDay = getTargetProposalDateShortMonthDay().toUpperCase();
-      const longDate = getTargetProposalDateLong();
-
-      const targetEl = document.getElementById('target-date-display');
-      const day5El = document.getElementById('roadmap-day5-date');
-      const footerEl = document.getElementById('footer-target-date');
-      if (targetEl) targetEl.textContent = shortDate;
-      if (day5El) day5El.textContent = monthDay;
-      if (footerEl) footerEl.textContent = longDate;
-
-      const firstName = state.responder.startsWith('Joint') ? 'TEAM HCC' : state.responder.split(' ')[0].toUpperCase();
-      document.getElementById('confirm-responder-name').textContent = firstName;
-      document.getElementById('summary-focus-pill').textContent = state.answers.agencyRole[0] || 'Custom Growth Scope';
-      document.getElementById('summary-reviewers-pill').textContent = state.answers.reviewers.join(', ');
-
-      const snapshotList = document.getElementById('submitted-answers-list');
-      snapshotList.innerHTML = '';
-
-      const summaryRows = [
-        { q: 'Submitted By', a: `${state.responder}${state.contact ? ` (${state.contact})` : ''}` },
-        { q: 'Priority Outlets', a: state.answers.outlets.join(', ') },
-        { q: '#1 Daily Bottleneck', a: state.answers.bottleneck.join(', ') },
-        { q: 'Brand & Packaging Status', a: state.answers.brandConsistency.join(', ') },
-        { q: '6–12 Month Expansion Goal', a: state.answers.expansionTarget.join(', ') },
-        { q: 'Franchising Needs', a: state.answers.franchiseNeeds.join(', ') },
-        { q: 'Desired MC Role', a: state.answers.agencyRole.join(', ') },
-        { q: 'Proposal Reviewers', a: state.answers.reviewers.join(', ') },
-      ];
-      if (state.extraNotes) summaryRows.push({ q: 'Additional Notes', a: state.extraNotes });
-
-      summaryRows.forEach((row) => {
-        const div = document.createElement('div');
-        div.className = 'flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-2.5 px-4 bg-surface border border-line';
-        div.innerHTML = `
-          <span class="font-semibold text-ink/60 shrink-0">${row.q}</span>
-          <span class="font-medium text-ink sm:text-right">${row.a}</span>
-        `;
-        snapshotList.appendChild(div);
-      });
-
-      document.getElementById('result-view').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleBriefDrawer() {
-      const list = document.getElementById('submitted-answers-list');
-      const label = document.getElementById('toggle-drawer-label');
-      const isHidden = list.classList.toggle('hidden');
-      label.textContent = isHidden ? 'View Answers' : 'Hide Answers';
-    }
-
-    function resetQuestionnaire() {
-      document.getElementById('result-view').classList.add('hidden');
-      document.getElementById('header-reset-btn').classList.add('hidden');
-      document.getElementById('quiz-view').classList.remove('hidden');
-
-      const badge = document.getElementById('header-progress-badge');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
-
-      currentStepIndex = 0;
-      renderStep();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function sendViaWhatsApp() {
-      const encoded = encodeURIComponent(buildFormattedSummaryText());
-      window.open(`https://wa.me/${SONU_WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function copyWhatsAppSummary() {
-      const textToCopy = buildFormattedSummaryText();
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = textToCopy;
-      tempTextArea.style.position = 'fixed';
-      tempTextArea.style.left = '-9999px';
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Brief copied to clipboard');
-        const btnText = document.getElementById('copy-wa-text');
-        btnText.textContent = 'Copied';
-        setTimeout(() => { btnText.textContent = 'Copy Summary'; }, 2500);
-      } catch (err) {
-        showToast('Use Save / Print PDF');
-      } finally {
-        document.body.removeChild(tempTextArea);
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast-notification');
-      document.getElementById('toast-message').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2800);
-    }
-  </script>
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { flash('Copied'); }, legacy);
+    else legacy();
+  });
+})();
+</script>
 </body>
 </html>
