@@ -406,50 +406,22 @@
     return p;
   }
 
-  // Same route as js/forms.js: Apps Script handler -> Google Sheet row + email / WhatsApp / Telegram alerts.
-  function post(obj, noCors) {
-    var opts = { method: 'POST', body: toParams(obj) };
-    if (noCors) opts.mode = 'no-cors';
-    return fetch(FORMS_ENDPOINT, opts);
-  }
-  // Fields shaped like the contact form, so the handler can always file the enquiry even if it
-  // does not know the form name "hcc-survey". The full summary is in "message".
-  function contactShaped(data) {
-    var c = data.contact === 'Not provided' ? '' : data.contact;
-    var d = {
-      form: 'contact',
-      page: data.page,
-      elapsed_ms: data.elapsed_ms,
-      name: data.responder + ' (Hyderabad Chai Company)',
-      email: c.indexOf('@') > -1 ? c : '',
-      phone: c.indexOf('@') > -1 ? '' : c,
-      subject: 'HCC × MC discovery brief from ' + data.responder,
-      'inquiry-type': 'HCC Survey',
-      message: summaryText().replace(/\*/g, '')
-    };
-    return d;
-  }
-
+  // Apps Script handler -> "hcc-survey" tab in the Google Sheet, plus alerts.
   function deliver() {
     var data = payload();
+    var c = state.contact;
     data.name = data.responder + ' (Hyderabad Chai Company)';
+    data.email = c.indexOf('@') > -1 ? c : '';
     data.subject = 'HCC × MC discovery brief from ' + data.responder;
     data.message = summaryText().replace(/\*/g, '');
     try { localStorage.setItem('hcc_mc_discovery_brief', JSON.stringify(data)); } catch (e) {}
     if (location.protocol === 'file:') return Promise.resolve('local');
     if ($('bot').value) return Promise.resolve('sent'); // honeypot: pretend, send nothing
-
-    function blind() { // the browser blocked reading the answer: send once more without reading it
-      return post(contactShaped(data), true).then(function () { return 'sent'; });
-    }
-    return post(data).then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok) return 'sent';
-        // handler answered but did not accept the form name: file it as a contact enquiry instead
-        return post(contactShaped(data)).then(function (r) { return r.json(); })
-          .then(function (j2) { if (j2 && j2.ok) return 'sent'; return 'failed'; });
-      })
-      .catch(function () { return blind().catch(function () { return 'failed'; }); });
+    // "sent" only when the handler confirms; otherwise show the WhatsApp fallback
+    return fetch(FORMS_ENDPOINT, { method: 'POST', body: toParams(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return j && j.ok ? 'sent' : 'failed'; })
+      .catch(function () { return 'failed'; });
   }
 
   function setStatus(kind) {
