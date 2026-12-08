@@ -169,8 +169,6 @@
   var WHATSAPP = '919014414114';
   // Same Apps Script handler as js/forms.js (writes a row to the Sheet and sends the alerts).
   var FORMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzgmoJlJhIgYfz2VwatAIx_Dvs1YLdIC6SQfWhl0UB6PPGng3VKsVWsmTuobRkJ2Sfk/exec';
-  // Backup route if the handler does not answer.
-  var FALLBACK_ENDPOINT = 'https://formsubmit.co/ajax/sonumohkh@gmail.com';
   var DELIVERY_DAYS = 5;
 
   /* ---------- questions ---------- */
@@ -408,30 +406,50 @@
     return p;
   }
 
+  // Same route as js/forms.js: Apps Script handler -> Google Sheet row + email / WhatsApp / Telegram alerts.
+  function post(obj, noCors) {
+    var opts = { method: 'POST', body: toParams(obj) };
+    if (noCors) opts.mode = 'no-cors';
+    return fetch(FORMS_ENDPOINT, opts);
+  }
+  // Fields shaped like the contact form, so the handler can always file the enquiry even if it
+  // does not know the form name "hcc-survey". The full summary is in "message".
+  function contactShaped(data) {
+    var c = data.contact === 'Not provided' ? '' : data.contact;
+    var d = {
+      form: 'contact',
+      page: data.page,
+      elapsed_ms: data.elapsed_ms,
+      name: data.responder + ' (Hyderabad Chai Company)',
+      email: c.indexOf('@') > -1 ? c : '',
+      phone: c.indexOf('@') > -1 ? '' : c,
+      subject: 'HCC × MC discovery brief from ' + data.responder,
+      'inquiry-type': 'HCC Survey',
+      message: summaryText().replace(/\*/g, '')
+    };
+    return d;
+  }
+
   function deliver() {
     var data = payload();
+    data.name = data.responder + ' (Hyderabad Chai Company)';
+    data.subject = 'HCC × MC discovery brief from ' + data.responder;
+    data.message = summaryText().replace(/\*/g, '');
     try { localStorage.setItem('hcc_mc_discovery_brief', JSON.stringify(data)); } catch (e) {}
     if (location.protocol === 'file:') return Promise.resolve('local');
     if ($('bot').value) return Promise.resolve('sent'); // honeypot: pretend, send nothing
 
-    function viaHandler() {
-      return fetch(FORMS_ENDPOINT, { method: 'POST', body: toParams(data) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.ok) return 'sent'; throw new Error('handler'); });
+    function blind() { // the browser blocked reading the answer: send once more without reading it
+      return post(contactShaped(data), true).then(function () { return 'sent'; });
     }
-    function viaBackup() {
-      var b = {
-        _subject: 'HCC × MC brief: ' + state.who, _captcha: 'false', _template: 'table', _url: location.href,
-        Submitted_By: data.responder, Contact: data.contact, Priority_Outlets: data.outlets,
-        Top_Bottleneck: data.bottleneck, Brand_and_Packaging: data.brand, Six_to_12_Month_Goal: data.expansion,
-        Franchise_Needs: data.franchise_needs, MC_Role: data.mc_role, Walkthrough_Team: data.reviewers,
-        Notes: data.notes, Proposal_Date: data.proposal_date
-      };
-      return fetch(FALLBACK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && (j.success === true || j.success === 'true')) return 'sent'; throw new Error('backup'); });
-    }
-    return viaHandler().catch(viaBackup).catch(function () { return 'failed'; });
+    return post(data).then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) return 'sent';
+        // handler answered but did not accept the form name: file it as a contact enquiry instead
+        return post(contactShaped(data)).then(function (r) { return r.json(); })
+          .then(function (j2) { if (j2 && j2.ok) return 'sent'; return 'failed'; });
+      })
+      .catch(function () { return blind().catch(function () { return 'failed'; }); });
   }
 
   function setStatus(kind) {
