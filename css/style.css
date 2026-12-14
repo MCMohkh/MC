@@ -2715,3 +2715,15 @@ html.pg-hcc .hcc-ans dd{margin:0;color:#fff;overflow-wrap:anywhere}
 }
 html.pg-hcc .m-card.m-c1 p{color:#040409}
 html.pg-hcc .m-card.m-c2 p{color:#3E3E3E}
+
+
+/* ==========================================================================
+   New clients: P. Satyanarayan & Sons, Nazariya
+   ========================================================================== */
+/* linked logo in a business-card header keeps filling the header */
+.pg-clients-businesses .client-card-header a{display:block;width:100%;height:100%}
+.pg-clients-businesses .client-card-header img[data-tone=light]{object-fit:contain}
+
+/* Home partners strip: 15 logos -> five even columns on desktop; on phones the odd last tile spans the row */
+@media (min-width:1000px){html.mc26 .m-logos{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:639px){html.mc26 .m-logos figure:last-child:nth-child(odd){grid-column:1/-1}}
