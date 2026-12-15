@@ -2724,6 +2724,8 @@ html.pg-hcc .m-card.m-c2 p{color:#3E3E3E}
 .pg-clients-businesses .client-card-header a{display:block;width:100%;height:100%}
 .pg-clients-businesses .client-card-header img[data-tone=light]{object-fit:contain}
 
-/* Home partners strip: 15 logos -> five even columns on desktop; on phones the odd last tile spans the row */
-@media (min-width:1000px){html.mc26 .m-logos{grid-template-columns:repeat(5,1fr)}}
+/* Home partners strip: 16 logos -> four even columns on desktop (4 x 4); on phones an odd last tile spans the row */
+@media (min-width:1000px){html.mc26 .m-logos{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:639px){html.mc26 .m-logos figure:last-child:nth-child(odd){grid-column:1/-1}}
+/* the HCC badge is a square seal with fine lettering: scale it up so the name stays readable (transform leaves the row height alone) */
+html.mc26 .m-logos img[src$="hcc-logo.png"]{transform:scale(1.3)}
