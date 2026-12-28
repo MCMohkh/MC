@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>F45 Jubilee Hills × Meal Match | MC</title>
+  <style>
+    :root{
+      --bg:#f6f7f2; --ink:#112a1f; --muted:#4b5d54; --card:#ffffff;
+      --accent:#1f3a2d; --lime:#88c43a; --navy:#1b365d; --line:#d9e0db;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    .wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .logos{display:flex;align-items:center;gap:10px}
+    .logos img{height:38px;width:auto;object-fit:contain;border-radius:6px}
+    .tag{font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:6px 10px;border-radius:999px;white-space:nowrap}
+    h1{margin:0 0 6px;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+    .sub{margin:0 0 18px;color:var(--muted);font-size:15px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+    .pill{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px}
+    .pill strong{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+    .prize{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:14px}
+    .prize b{color:var(--lime)}
+    .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:13px}
+    .plan{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fafbf8}
+    .meals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+    .meals img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+    label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+    input,select{width:100%;padding:12px;border:1px solid #c5d0c9;border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+    .checks{display:grid;gap:8px;margin-top:6px}
+    .chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0}
+    .chk input{width:auto}
+    button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--lime);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer}
+    .msg{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e8f5dc;color:var(--ink);font-size:14px;font-weight:600}
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+    @media (max-width:480px){.grid3,.meals{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <div class="logos">
+        <img src="./assets/f45-jh-logo.png" alt="F45 Jubilee Hills" />
+        <span>×</span>
+        <img src="./assets/meal-match-logo.jpg" alt="Meal Match" />
+      </div>
+      <span class="tag">Winter Run 2027</span>
+    </div>
+
+    <h1>Fuel Your Winter Run.</h1>
+    <p class="sub">F45 Jubilee Hills × Meal Match at Hyderabad City Slam (Winter). BMI-based meals, free nutritionist consult, pause anytime on WhatsApp.</p>
+
+    <div class="card">
+      <strong>3 Stall Challenges</strong>
+      <div class="grid3">
+        <div class="pill"><strong>01 Pushups</strong>Equal grams of protein</div>
+        <div class="pill"><strong>02 Kettlebell Hold</strong>Minutes × 10g protein</div>
+        <div class="pill"><strong>03 Guess Protein</strong>Closest bowl guess wins</div>
+      </div>
+    </div>
+
+    <div class="prize">
+      <b>Grand Prize:</b> Top all 3 challenges and get <b>6 FREE lunches or dinners</b> when you opt for a subscription.
+    </div>
+
+    <div class="card">
+      <strong>Subscriptions</strong>
+      <div class="plans" style="margin-top:8px">
+        <div class="plan"><b>Trial</b> · 3-Day (from ₹169/meal)</div>
+        <div class="plan"><b>Weekly</b> · Mon–Sat (-5%)</div>
+        <div class="plan"><b>Monthly</b> · 26 Days (-12%)</div>
+        <div class="plan"><b>Quarterly / Annual</b> · Up to -20%</div>
+      </div>
+      <div class="meals">
+        <img src="./assets/Meal-Match-dosa.jpg" alt="Ragi dosa meal" />
+        <img src="./assets/Meal-Match-rice-bowl.jpg" alt="Protein rice bowl" />
+        <img src="./assets/Meal-Match-sabudana-paneer.jpg" alt="Paneer meal box" />
+      </div>
+    </div>
+
+    <form id="signup" class="card" novalidate>
+      <strong>Join the Challenge</strong>
+
+      <label for="phone">Phone / WhatsApp Number *</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        enterkeyhint="next"
+        placeholder="+91 98765 43210"
+        required
+      />
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" />
+
+      <label for="guess">Guess Protein in the Bowl (g)</label>
+      <input id="guess" name="guess" type="number" inputmode="numeric" min="1" max="200" placeholder="e.g. 38" />
+
+      <label>Activities</label>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" name="act" value="pushups" checked /> Pushup Challenge</label>
+        <label class="chk"><input type="checkbox" name="act" value="kettlebell" checked /> Kettlebell Hold</label>
+        <label class="chk"><input type="checkbox" name="act" value="guess" checked /> Guess the Protein</label>
+      </div>
+
+      <label for="pref">Meal Preference</label>
+      <select id="pref" name="pref">
+        <option value="high-protein">High-Protein Non-Veg</option>
+        <option value="veg">Vegetarian</option>
+        <option value="egg">Eggetarian</option>
+      </select>
+
+      <label class="chk" style="margin-top:10px">
+        <input type="checkbox" name="grand_prize" value="yes" checked />
+        Enter 6-meal subscription Grand Prize &amp; 3-day trial WhatsApp info
+      </label>
+
+      <button type="submit">Lock In My Spot</button>
+      <div id="msg" class="msg"></div>
+    </form>
+
+    <footer>MC · mcjoint.in · @mealmatch_hyderabad</footer>
+  </main>
+
+  <script>
+    const ENDPOINT = ""; // Optional: paste Google Apps Script Web App URL to save submissions
+    const form = document.getElementById("signup");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = form.phone.value.trim();
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 10) {
+        form.phone.focus();
+        msg.style.display = "block";
+        msg.textContent = "Please enter a valid phone number (autofill works too).";
+        return;
+      }
+
+      const payload = {
+        phone,
+        name: form.name.value.trim(),
+        guess: form.guess.value,
+        activities: [...form.querySelectorAll('input[name="act"]:checked')].map(i => i.value),
+        pref: form.pref.value,
+        grandPrize: form.grand_prize.checked,
+        source: "mcjoint.in/f45-meal-match"
+      };
+
+      if (ENDPOINT) {
+        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      }
+      msg.style.display = "block";
+      msg.textContent = "You're in! Show this screen at the F45 × Meal Match stall.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
