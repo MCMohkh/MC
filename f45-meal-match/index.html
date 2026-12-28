@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>F45 Jubilee Hills × Meal Match | MC</title>
 
-<!-- Social / Open Graph (Facebook, WhatsApp, LinkedIn) -->
+  <!-- Social / Open Graph (Facebook, WhatsApp, LinkedIn) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mcjoint.in/f45-meal-match/" />
   <meta property="og:title" content="F45 Jubilee Hills × Meal Match | Fuel Your Winter Run" />
@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="F45 Jubilee Hills × Meal Match | Fuel Your Winter Run" />
   <meta name="twitter:description" content="Complete 3 stall challenges at Hyderabad City Slam (Winter). Top all 3 to win 6 FREE meals with a subscription!" />
   <meta name="twitter:image" content="https://mcjoint.in/f45-meal-match/assets/f45-meal-match-og.jpg" />
-  
+
   <style>
     :root{
       --bg:#f6f7f2; --ink:#112a1f; --muted:#4b5d54; --card:#ffffff;
@@ -25,6 +25,19 @@
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+
+    /* Lightweight Splash Screen */
+    .splash{
+      position:fixed;inset:0;z-index:999;display:grid;place-items:center;
+      background:var(--ink);color:#fff;transition:opacity .35s ease,visibility .35s ease;
+    }
+    .splash.done{opacity:0;visibility:hidden;pointer-events:none}
+    .splash-inner{display:flex;align-items:center;gap:14px;padding:18px 22px;animation:splashPop .5s ease both}
+    .splash img{height:52px;width:auto;object-fit:contain}
+    .splash span{font-size:20px;color:var(--lime);font-weight:700}
+    @keyframes splashPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+    @media (prefers-reduced-motion:reduce){.splash{transition:none}.splash-inner{animation:none}}
+
     .wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
     .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
     .logos{display:flex;align-items:center;gap:10px}
@@ -62,12 +75,20 @@
   </style>
 </head>
 <body>
+  <div id="splash" class="splash" role="presentation" aria-hidden="true">
+    <div class="splash-inner">
+      <img src="./assets/f45-jh-logo.png" alt="" />
+      <span>×</span>
+      <img src="./assets/meal-match-logo.png" alt="" />
+    </div>
+  </div>
+
   <main class="wrap">
     <div class="top">
       <div class="logos">
         <img src="./assets/f45-jh-logo.png" alt="F45 Jubilee Hills" />
         <span>×</span>
-        <img src="./assets/meal-match-logo.jpg" alt="Meal Match" />
+        <img src="./assets/meal-match-logo.png" alt="Meal Match" />
       </div>
       <span class="tag">Winter Run 2027</span>
     </div>
@@ -211,6 +232,12 @@
   </main>
 
   <script>
+    // Dismiss splash quickly on load or tap
+    const splash = document.getElementById("splash");
+    const hideSplash = () => splash && splash.classList.add("done");
+    splash && splash.addEventListener("click", hideSplash, { once: true });
+    window.addEventListener("DOMContentLoaded", () => setTimeout(hideSplash, 850));
+
     const ENDPOINT = "https://script.google.com/macros/s/AKfycbxGQKUIwG5i-C3otUgnge5rLfPXJ6FxlUpU7kPIZoyO7lZE-sFM7O9R286VTYbunozy/exec";
     const form = document.getElementById("signup");
     const btn = document.getElementById("submitBtn");
@@ -236,7 +263,6 @@
       }
     }
 
-    // Populate dropdowns for quick tap selection
     addOptions(ageSel, 16, 75, (v) => String(v));
     addOptions(ftHH, 0, 6, pad, " hr");
     addOptions(ftMM, 0, 59, pad, " min");
