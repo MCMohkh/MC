@@ -29,7 +29,12 @@
     .meals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
     .meals img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
     label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+    .opt{font-weight:400;color:var(--muted)}
     input,select{width:100%;padding:12px;border:1px solid #c5d0c9;border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .bmi-box{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+    .bmi-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:#e8f5dc;font-size:14px;font-weight:700;display:none}
     .checks{display:grid;gap:8px;margin-top:6px}
     .chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0}
     .chk input{width:auto}
@@ -37,6 +42,7 @@
     button:disabled{opacity:.65;cursor:not-allowed}
     .msg{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e8f5dc;color:var(--ink);font-size:14px;font-weight:600}
     .msg.err{background:#fde8e8;color:#7f1d1d}
+    .divider{border:0;border-top:1px solid var(--line);margin:14px 0 4px}
     footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
     @media (max-width:480px){.grid3,.meals{grid-template-columns:1fr}}
   </style>
@@ -98,10 +104,10 @@
         required
       />
 
-      <label for="name">Name</label>
+      <label for="name">Name <span class="opt">(optional)</span></label>
       <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" />
 
-      <label for="guess">Guess Protein in the Bowl (g)</label>
+      <label for="guess">Guess Protein in the Bowl (g) <span class="opt">(optional)</span></label>
       <input id="guess" name="guess" type="number" inputmode="numeric" min="1" max="200" placeholder="e.g. 38" />
 
       <label>Activities</label>
@@ -118,7 +124,67 @@
         <option value="egg">Eggetarian</option>
       </select>
 
-      <label class="chk" style="margin-top:10px">
+      <hr class="divider" />
+
+      <!-- Optional Runner Profile (dropdowns) -->
+      <div class="row2">
+        <div>
+          <label for="age">Age <span class="opt">(optional)</span></label>
+          <select id="age" name="age">
+            <option value="">Select age</option>
+          </select>
+        </div>
+        <div>
+          <label for="runCategory">Run Category <span class="opt">(optional)</span></label>
+          <select id="runCategory" name="runCategory">
+            <option value="">Select category</option>
+            <option value="3K">3K</option>
+            <option value="5K">5K</option>
+            <option value="10K">10K</option>
+            <option value="Half Marathon (21.1K)">Half Marathon (21.1K)</option>
+            <option value="Full Marathon (42.2K)">Full Marathon (42.2K)</option>
+            <option value="Not Running / Just Visiting">Not Running / Just Visiting</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Finish Time — hh:mm:ss <span class="opt">(optional)</span></label>
+      <div class="row3">
+        <select id="ftHH" aria-label="Finish time hours">
+          <option value="">HH</option>
+        </select>
+        <select id="ftMM" aria-label="Finish time minutes">
+          <option value="">MM</option>
+        </select>
+        <select id="ftSS" aria-label="Finish time seconds">
+          <option value="">SS</option>
+        </select>
+      </div>
+
+      <!-- Optional BMI Calculator (dropdowns) -->
+      <label class="chk" style="margin-top:12px">
+        <input id="bmiToggle" type="checkbox" />
+        Calculate my BMI <span class="opt">(optional)</span>
+      </label>
+      <div id="bmiBox" class="bmi-box" style="display:none">
+        <div class="row2">
+          <div>
+            <label for="heightCm" style="margin-top:0">Height (cm)</label>
+            <select id="heightCm">
+              <option value="">Select cm</option>
+            </select>
+          </div>
+          <div>
+            <label for="weightKg" style="margin-top:0">Weight (kg)</label>
+            <select id="weightKg">
+              <option value="">Select kg</option>
+            </select>
+          </div>
+        </div>
+        <div id="bmiOut" class="bmi-out" aria-live="polite"></div>
+      </div>
+
+      <label class="chk" style="margin-top:12px">
         <input type="checkbox" name="grand_prize" value="yes" checked />
         Enter 6-meal subscription Grand Prize &amp; 3-day trial WhatsApp info
       </label>
@@ -136,6 +202,70 @@
     const btn = document.getElementById("submitBtn");
     const msg = document.getElementById("msg");
 
+    const ageSel = document.getElementById("age");
+    const ftHH = document.getElementById("ftHH");
+    const ftMM = document.getElementById("ftMM");
+    const ftSS = document.getElementById("ftSS");
+    const bmiToggle = document.getElementById("bmiToggle");
+    const bmiBox = document.getElementById("bmiBox");
+    const heightSel = document.getElementById("heightCm");
+    const weightSel = document.getElementById("weightKg");
+    const bmiOut = document.getElementById("bmiOut");
+
+    const pad = (n) => String(n).padStart(2, "0");
+    function addOptions(sel, start, end, fmt = (v) => v, suffix = "") {
+      for (let i = start; i <= end; i++) {
+        const opt = document.createElement("option");
+        opt.value = fmt(i);
+        opt.textContent = `${fmt(i)}${suffix}`;
+        sel.appendChild(opt);
+      }
+    }
+
+    // Populate dropdowns for quick tap selection
+    addOptions(ageSel, 16, 75, (v) => String(v));
+    addOptions(ftHH, 0, 6, pad, " hr");
+    addOptions(ftMM, 0, 59, pad, " min");
+    addOptions(ftSS, 0, 59, pad, " sec");
+    addOptions(heightSel, 140, 210, (v) => String(v), " cm");
+    addOptions(weightSel, 40, 140, (v) => String(v), " kg");
+
+    let currentBmi = "";
+    let currentBmiCat = "";
+
+    function updateBmi() {
+      const h = Number(heightSel.value);
+      const w = Number(weightSel.value);
+      if (!h || !w) {
+        currentBmi = "";
+        currentBmiCat = "";
+        bmiOut.style.display = "none";
+        return;
+      }
+      const bmi = w / ((h / 100) ** 2);
+      const rounded = bmi.toFixed(1);
+      let cat = "Normal";
+      if (bmi < 18.5) cat = "Underweight";
+      else if (bmi >= 25 && bmi < 30) cat = "Overweight";
+      else if (bmi >= 30) cat = "Obese";
+
+      currentBmi = rounded;
+      currentBmiCat = cat;
+      bmiOut.style.display = "block";
+      bmiOut.textContent = `Your BMI: ${rounded} (${cat})`;
+    }
+
+    bmiToggle.addEventListener("change", () => {
+      bmiBox.style.display = bmiToggle.checked ? "block" : "none";
+      if (!bmiToggle.checked) {
+        heightSel.value = "";
+        weightSel.value = "";
+        updateBmi();
+      }
+    });
+    heightSel.addEventListener("change", updateBmi);
+    weightSel.addEventListener("change", updateBmi);
+
     function showMsg(text, isError = false) {
       msg.className = isError ? "msg err" : "msg";
       msg.style.display = "block";
@@ -152,12 +282,23 @@
         return;
       }
 
+      const finishTime = (ftHH.value || ftMM.value || ftSS.value)
+        ? `${ftHH.value || "00"}:${ftMM.value || "00"}:${ftSS.value || "00"}`
+        : "";
+
       const payload = {
         phone,
         name: form.name.value.trim(),
         guess: form.guess.value,
         activities: [...form.querySelectorAll('input[name="act"]:checked')].map((i) => i.value),
         pref: form.pref.value,
+        age: ageSel.value,
+        runCategory: form.runCategory.value,
+        finishTime,
+        heightCm: bmiToggle.checked ? heightSel.value : "",
+        weightKg: bmiToggle.checked ? weightSel.value : "",
+        bmi: bmiToggle.checked ? currentBmi : "",
+        bmiCategory: bmiToggle.checked ? currentBmiCat : "",
         grandPrize: form.grand_prize.checked,
         source: "mcjoint.in/f45-meal-match"
       };
@@ -174,6 +315,8 @@
         });
         showMsg("You're in! Show this screen at the F45 × Meal Match stall.");
         form.reset();
+        bmiBox.style.display = "none";
+        updateBmi();
       } catch (err) {
         showMsg("Could not submit right now. Please try again at the stall.", true);
       } finally {
