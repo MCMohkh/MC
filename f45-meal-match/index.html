@@ -34,7 +34,9 @@
     .chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0}
     .chk input{width:auto}
     button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--lime);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer}
+    button:disabled{opacity:.65;cursor:not-allowed}
     .msg{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e8f5dc;color:var(--ink);font-size:14px;font-weight:600}
+    .msg.err{background:#fde8e8;color:#7f1d1d}
     footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
     @media (max-width:480px){.grid3,.meals{grid-template-columns:1fr}}
   </style>
@@ -121,17 +123,24 @@
         Enter 6-meal subscription Grand Prize &amp; 3-day trial WhatsApp info
       </label>
 
-      <button type="submit">Lock In My Spot</button>
-      <div id="msg" class="msg"></div>
+      <button id="submitBtn" type="submit">Lock In My Spot</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
     </form>
 
     <footer>MC · mcjoint.in · @mealmatch_hyderabad</footer>
   </main>
 
   <script>
-    const ENDPOINT = ""; // Optional: paste Google Apps Script Web App URL to save submissions
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbxGQKUIwG5i-C3otUgnge5rLfPXJ6FxlUpU7kPIZoyO7lZE-sFM7O9R286VTYbunozy/exec";
     const form = document.getElementById("signup");
+    const btn = document.getElementById("submitBtn");
     const msg = document.getElementById("msg");
+
+    function showMsg(text, isError = false) {
+      msg.className = isError ? "msg err" : "msg";
+      msg.style.display = "block";
+      msg.textContent = text;
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -139,8 +148,7 @@
       const digits = phone.replace(/\D/g, "");
       if (digits.length < 10) {
         form.phone.focus();
-        msg.style.display = "block";
-        msg.textContent = "Please enter a valid phone number (autofill works too).";
+        showMsg("Please enter a valid phone number (autofill works too).", true);
         return;
       }
 
@@ -148,18 +156,30 @@
         phone,
         name: form.name.value.trim(),
         guess: form.guess.value,
-        activities: [...form.querySelectorAll('input[name="act"]:checked')].map(i => i.value),
+        activities: [...form.querySelectorAll('input[name="act"]:checked')].map((i) => i.value),
         pref: form.pref.value,
         grandPrize: form.grand_prize.checked,
         source: "mcjoint.in/f45-meal-match"
       };
 
-      if (ENDPOINT) {
-        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        await fetch(ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        showMsg("You're in! Show this screen at the F45 × Meal Match stall.");
+        form.reset();
+      } catch (err) {
+        showMsg("Could not submit right now. Please try again at the stall.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Lock In My Spot";
       }
-      msg.style.display = "block";
-      msg.textContent = "You're in! Show this screen at the F45 × Meal Match stall.";
-      form.reset();
     });
   </script>
 </body>
